@@ -236,6 +236,7 @@
     "push": "https://api-aludes.aragon.es/albina/api/push",
     "subscribe": "https://api-aludes.aragon.es/albina/api/email",
     "blogger": "https://www.googleapis.com/blogger/v3/blogs/",
+    "snobs": "https://static-aludes.aragon.es/floc/{date}_floc.json",
     "weather": {
       "plots": "https://stations.invalid/",
       "observers": "https://stations.invalid/",
