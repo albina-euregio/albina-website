@@ -557,6 +557,13 @@
       "pngOperators": "---",
       "stationsArchiveFile": "",
       "stationsArchiveOperators": "---"
+    },
+    {
+      "dataProviderID": "ARANTEC",
+      "png": "",
+      "pngOperators": "---",
+      "stationsArchiveFile": "",
+      "stationsArchiveOperators": "---"
     }
   ],
   "apiKeys": {
