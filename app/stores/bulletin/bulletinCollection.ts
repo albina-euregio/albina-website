@@ -10,6 +10,7 @@ import {
   toAmPm,
   ValidTimePeriod
 } from ".";
+import { uniqBy } from "es-toolkit";
 import * as v from "valibot";
 import { $extraRegions, $focusRegions } from "../../appStore";
 import { fetchExists, fetchJSON, NotFoundError } from "../../util/fetch.js";
@@ -132,20 +133,18 @@ class BulletinCollection {
     publicationDate: string,
     regions: string[]
   ): Promise<Bulletins> {
-    const bulletinMap = new Map<string, Bulletin>();
     let customData: Bulletins["customData"];
-    await Promise.all(
-      regions.map(async r => {
+    const results = await Promise.all(
+      regions.map(async (r): Promise<Bulletin[]> => {
         const url = this._getBulletinUrl(publicationDate, r);
-        if (!url) return;
+        if (!url) return [];
         try {
           const data = await this.fetchFromURL(url);
           // Collection-level data (e.g. the general headline) cannot be merged across regions
           if (regions.length === 1) customData = data?.customData;
-          data?.bulletins.forEach(b => {
-            this.upgradeLegacyCAAML(b);
-            bulletinMap.set(b.bulletinID, b);
-          });
+          const bulletins = data?.bulletins ?? [];
+          bulletins.forEach(b => this.upgradeLegacyCAAML(b));
+          return bulletins;
         } catch (error) {
           if (!(error instanceof NotFoundError)) {
             console.error(
@@ -153,10 +152,12 @@ class BulletinCollection {
               error
             );
           }
+          return [];
         }
       })
     );
-    return { bulletins: [...bulletinMap.values()], customData };
+    // A cross-border bulletin (e.g. AT-07 + IT-32-BZ) is contained in several files
+    return { bulletins: uniqBy(results.flat(), b => b.bulletinID), customData };
   }
 
   async load(): Promise<void> {
@@ -245,11 +246,13 @@ class BulletinCollection {
         }
       })
     );
-    this.extraBulletins = data.flatMap(b => b?.bulletins ?? []);
+    const extraBulletins = data.flatMap(b => b?.bulletins ?? []);
+    // A cross-border bulletin (e.g. AT-07 + IT-32-BZ) is contained in several files
+    this.extraBulletins = uniqBy(extraBulletins, b => b.bulletinID);
     this.maxDangerRatings = this.computeMaxDangerRatings();
 
     const loadedExtraRegionIds = new Set(
-      this.extraBulletins.map(b => b.customData?.extraRegionID).filter(Boolean)
+      extraBulletins.map(b => b.customData?.extraRegionID).filter(Boolean)
     );
     extraRegions.forEach(id => {
       this.macroRegionStatuses[id] = loadedExtraRegionIds.has(id)

@@ -784,6 +784,11 @@ $bulletin-report-header-breakpoint: variables.breakpoint-up(normal);
   .addmap {
     height: 33vh;
     min-height: 300px;
+    // In the iframe embed, vh is relative to the iframe, which iframe-resizer
+    // stretches to the full content height: use a fixed height instead.
+    html[data-headless] & {
+      height: 300px;
+    }
     margin: 0 (-(variables.$all-h-padding)) 0
       (calc(0px - variables.$all-h-padding + variables.$bar-width));
     @media #{variables.breakpoint-up(medium)} {
