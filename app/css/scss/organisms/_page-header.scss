@@ -388,7 +388,10 @@ $page-header-logo-width: 3.25em;
   }
 
   .theme-trigger {
+    display: flex;
+    align-items: center;
     padding: 0;
+    font: inherit;
     line-height: 1;
     color: variables.$anchor-font-color;
     background: transparent;
