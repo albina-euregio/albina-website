@@ -111,8 +111,7 @@ addProtocol("basemap", async ({ url }, { signal }) => {
 
 /**
  * WMS base map configured per region in `config.map.tileLayer` (`wms: true`),
- * e.g. "Cartografía Ráster del IGN" for ES-AR. Drawn on top of the shared
- * basemap: the WMS is transparent outside its coverage.
+ * e.g. "Cartografía Ráster del IGN" for ES-AR. Replaces the shared basemap.
  */
 function wmsSource(): RasterSourceSpecification | undefined {
   const { wms, url, layers } = (config.map.tileLayer ?? {}) as {
@@ -146,21 +145,20 @@ function wmsSource(): RasterSourceSpecification | undefined {
   };
 }
 
-/** MapLibre style with the shared raster basemap and the region's WMS (if configured). */
+/** MapLibre style with the region's WMS (if configured), else the shared raster basemap. */
 export function maplibreStyle(): StyleSpecification {
   const wms = wmsSource();
   if (!wms) return MAPLIBRE_STYLE;
   return {
     ...MAPLIBRE_STYLE,
-    sources: { ...MAPLIBRE_STYLE.sources, wms },
+    sources: { wms },
     layers: [
-      ...MAPLIBRE_STYLE.layers,
       {
         id: "wms",
         type: "raster",
         source: "wms",
         // muted like the former Leaflet `filter: opacity(50%) grayscale(90%)`
-        // (brightness-min 0.5 = 50 % blend with white, without the basemap showing through)
+        // (brightness-min 0.5 = 50 % blend with white)
         paint: { "raster-saturation": -0.9, "raster-brightness-min": 0.5 }
       }
     ]
