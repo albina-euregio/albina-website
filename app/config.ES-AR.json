@@ -246,6 +246,15 @@
       "stationsArchiveOperators": "LWD Tirol|Südtirol - Alto Adige"
     }
   },
+  "stations": [
+    {
+      "dataProviderID": "ARANTEC",
+      "png": "",
+      "pngOperators": "---",
+      "stationsArchiveFile": "",
+      "stationsArchiveOperators": "---"
+    }
+  ],
   "apiKeys": {
     "vapidPublicKey": "BIcUWrlcmeIOMajxtb2CPESjCXypy4AEuEFbGb73PcwWMQFEMXcQhcsTuyDfcAdr0uLBXBDMbJeKGm5XNLQu2WM",
     "google": "AIzaSyCFRRKGXXxLMk4Iup6NPxQDFwudAw973dE"
