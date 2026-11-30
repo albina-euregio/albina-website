@@ -245,11 +245,15 @@ class BulletinCollection {
         }
       })
     );
-    this.extraBulletins = data.flatMap(b => b?.bulletins ?? []);
+    const extraBulletins = data.flatMap(b => b?.bulletins ?? []);
+    // A cross-border bulletin (e.g. AT-07 + IT-32-BZ) is contained in several files
+    this.extraBulletins = [
+      ...new Map(extraBulletins.map(b => [b.bulletinID, b])).values()
+    ];
     this.maxDangerRatings = this.computeMaxDangerRatings();
 
     const loadedExtraRegionIds = new Set(
-      this.extraBulletins.map(b => b.customData?.extraRegionID).filter(Boolean)
+      extraBulletins.map(b => b.customData?.extraRegionID).filter(Boolean)
     );
     extraRegions.forEach(id => {
       this.macroRegionStatuses[id] = loadedExtraRegionIds.has(id)
