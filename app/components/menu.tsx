@@ -93,7 +93,7 @@ function Menu(props: Props) {
       if (!listRef.current?.contains(ev.target as Node)) close();
     };
     const onPointerOut = (ev: PointerEvent) => {
-      if (!ev.relatedTarget) close();
+      if (ev.pointerType === "mouse" && !ev.relatedTarget) close();
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("pointerout", onPointerOut);
