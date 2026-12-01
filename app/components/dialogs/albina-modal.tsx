@@ -6,10 +6,6 @@ export interface ModalProps {
   onClose?: () => void;
   children: React.ReactNode;
   width?: Property.Width;
-  /** When true, close gestures call onClose but don't close the dialog — the
-   * parent must flip isOpen (lets it veto/defer closing, e.g. to confirm
-   * unsaved changes). */
-  guardClose?: boolean;
   /** When true, the dialog appears without its opening animation (it still
    * animates when closing), e.g. when it replaces another dialog in place. */
   skipOpenAnimation?: boolean;
@@ -21,7 +17,6 @@ const Modal: React.FC<ModalProps> = ({
   onClose,
   children,
   width,
-  guardClose,
   skipOpenAnimation
 }) => {
   const [isModalOpen, setModalOpen] = useState(isOpen);
@@ -29,7 +24,7 @@ const Modal: React.FC<ModalProps> = ({
 
   const requestClose = () => {
     onClose?.();
-    if (!guardClose) setModalOpen(false);
+    setModalOpen(false);
   };
 
   const handleClick = (event: React.MouseEvent<HTMLDialogElement>) => {
@@ -39,7 +34,7 @@ const Modal: React.FC<ModalProps> = ({
   };
 
   // Native <dialog> closes on Escape and fires `cancel`; block that so the
-  // close always flows through requestClose (and can be vetoed when guarded).
+  // close always flows through requestClose.
   const handleCancel = (event: React.SyntheticEvent<HTMLDialogElement>) => {
     event.preventDefault();
     requestClose();
