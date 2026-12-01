@@ -6,7 +6,7 @@ export function getDesktopBreakpoint() {
   );
   return parseInt(value, 10) || 1280;
 }
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useIntl } from "../i18n";
 import { BlogPostPreviewItem } from "../stores/blog";
 import { useStore } from "@nanostores/react";
@@ -83,6 +83,28 @@ function Menu(props: Props) {
   const [openDropdownIndex, setOpenDropdownIndex] = useState<number | null>(
     null
   );
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // mouseleave alone is unreliable (e.g. Firefox when leaving the window at the top edge)
+  useEffect(() => {
+    if (openDropdownIndex === null) return;
+    const close = () => setOpenDropdownIndex(null);
+    const onPointerDown = (ev: PointerEvent) => {
+      if (!listRef.current?.contains(ev.target as Node)) close();
+    };
+    const onPointerOut = (ev: PointerEvent) => {
+      if (!ev.relatedTarget) close();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("pointerout", onPointerOut);
+    window.addEventListener("blur", close);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("pointerout", onPointerOut);
+      window.removeEventListener("blur", close);
+    };
+  }, [openDropdownIndex]);
+
   if (props.entries && props.entries.length > 0) {
     const activeItem = props.entries.find(e => testActive(e));
 
@@ -107,7 +129,7 @@ function Menu(props: Props) {
     };
 
     return (
-      <ul className={props.className}>
+      <ul className={props.className} ref={listRef}>
         {props.entries.map((e, index) => (
           <li
             key={e.url + index}
@@ -209,6 +231,7 @@ function MenuItem(props: MenuItemProps) {
             if (classes.includes("has-sub")) {
               props.setDropdownOpen(!props.dropdownOpen);
             } else {
+              props.onCloseAllDropdowns?.();
               if (props.onSelect) props.onSelect(e);
             }
           }}
