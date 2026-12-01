@@ -24,28 +24,22 @@ function PageHeader() {
   function getTabIndex(visible: boolean) {
     return visible ? 0 : -1;
   }
-  // changing language on header language button click
-  useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      // Escape closes dropdown
-      if (langDropdownOpen && e.key === escapeMenu) {
-        setLangDropdownOpen(false);
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [langDropdownOpen]);
-  // close dropdown on click/tap outside or when the window loses focus
+  // close language dropdown on Escape, click/tap outside or window blur
   useEffect(() => {
     if (!langDropdownOpen) return;
     const close = () => setLangDropdownOpen(false);
     const onPointerDown = (ev: PointerEvent) => {
       if (!langItemRef.current?.contains(ev.target as Node)) close();
     };
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === escapeMenu) close();
+    };
     document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
     window.addEventListener("blur", close);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("blur", close);
     };
   }, [langDropdownOpen]);
