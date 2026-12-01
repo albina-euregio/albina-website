@@ -53,7 +53,16 @@ function profileFormSrc(language: string, editId?: string) {
   return `${base}?${params.toString()}`;
 }
 
-/** The profea-app form (create + edit) as a same-origin iframe in a modal. */
+/**
+ * Origin of the embedded profea-app: ours when config.apis.profiles is
+ * relative, another host when a region points elsewhere (e.g. ES-AR uses
+ * avalanche.report). Messages from the iframe come from this origin.
+ */
+function profileFormOrigin() {
+  return new URL(config.apis.profiles, window.location.href).origin;
+}
+
+/** The profea-app form (create + edit) as an iframe in a modal. */
 export function SnowProfileFormDialog({
   open,
   onClose,
@@ -62,6 +71,7 @@ export function SnowProfileFormDialog({
 }: Props) {
   const intl = useIntl();
   const language = useStore($language);
+  const frameRef = useRef<HTMLIFrameElement>(null);
 
   // Latest callbacks in a ref so the message listener subscribes once per
   // open, not on every parent render (onSaved/onClose are new closures each
@@ -71,9 +81,11 @@ export function SnowProfileFormDialog({
 
   useEffect(() => {
     if (!open) return;
+    const frameOrigin = profileFormOrigin();
     const onMessage = (event: MessageEvent) => {
-      // Trust only our own origin and message shape.
-      if (event.origin !== window.location.origin) return;
+      // Trust only our iframe, from the app's origin, and the message shape.
+      if (event.origin !== frameOrigin) return;
+      if (event.source !== frameRef.current?.contentWindow) return;
       if (isProfileSaved(event.data)) {
         callbacksRef.current.onSaved(event.data.profileId);
       } else if (isProfeaMessage(event.data, "close-request")) {
@@ -91,6 +103,7 @@ export function SnowProfileFormDialog({
       {open && (
         <div className="modal-container snowprofile-form">
           <iframe
+            ref={frameRef}
             className="snowprofile-form__frame"
             title={intl.formatMessage({
               id: editId ? "profiles:edit" : "profiles:form:title"
