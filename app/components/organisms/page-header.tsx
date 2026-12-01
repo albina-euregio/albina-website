@@ -7,7 +7,9 @@ import { setLanguage } from "../../appStore";
 
 function PageHeader() {
   const langButtonRef = useRef<HTMLAnchorElement>(null);
+  const langItemRef = useRef<HTMLLIElement>(null);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
+  const [langHoverSuppressed, setLangHoverSuppressed] = useState(false);
   const [theme, setTheme] = useState(
     () =>
       document.documentElement.dataset.theme ??
@@ -22,20 +24,34 @@ function PageHeader() {
   function getTabIndex(visible: boolean) {
     return visible ? 0 : -1;
   }
-  // changing language on header language button click
+  // close language dropdown on Escape, click/tap outside or window blur
   useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
-      // Escape closes dropdown
-      if (langDropdownOpen && e.key === escapeMenu) {
-        setLangDropdownOpen(false);
-      }
-    }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    if (!langDropdownOpen) return;
+    const close = () => setLangDropdownOpen(false);
+    const onPointerDown = (ev: PointerEvent) => {
+      if (!langItemRef.current?.contains(ev.target as Node)) close();
+    };
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === escapeMenu) close();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("blur", close);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("blur", close);
+    };
   }, [langDropdownOpen]);
   const handleChangeLanguage = (
     newLanguage: keyof typeof languageNameInNativeLanguage
   ) => {
+    setLangDropdownOpen(false);
+    // CSS :hover would keep the list visible while the pointer is still on it
+    setLangHoverSuppressed(true);
+    if (langItemRef.current?.contains(document.activeElement)) {
+      langButtonRef.current?.focus();
+    }
     const newHost: string | undefined =
       config.languageHostSettings[
         newLanguage as keyof typeof config.languageHostSettings
@@ -344,18 +360,24 @@ function PageHeader() {
               />
             </Tooltip>
           </li>
-          <li>
+          <li
+            ref={langItemRef}
+            onMouseEnter={() => setLangHoverSuppressed(false)}
+            onMouseLeave={() => setLangHoverSuppressed(false)}
+          >
             <a
               ref={langButtonRef}
               role="button"
               tabIndex={0}
               onClick={e => {
                 e.preventDefault();
+                setLangHoverSuppressed(false);
                 setLangDropdownOpen(v => !v);
               }}
               onKeyDown={e => {
                 if (e.key === openDropdownMenu) {
                   e.preventDefault();
+                  setLangHoverSuppressed(false);
                   setLangDropdownOpen(true);
                 }
               }}
@@ -373,7 +395,13 @@ function PageHeader() {
             </a>
             <ul
               className="list-plain subnavigation"
-              style={{ display: langDropdownOpen ? "block" : undefined }}
+              style={{
+                display: langDropdownOpen
+                  ? "block"
+                  : langHoverSuppressed
+                    ? "none"
+                    : undefined
+              }}
             >
               {config.languages.map(l => (
                 <li key={l}>
