@@ -237,6 +237,11 @@
     "subscribe": "https://api-aludes.aragon.es/albina/api/email",
     "blogger": "https://www.googleapis.com/blogger/v3/blogs/",
     "snobs": "https://static-aludes.aragon.es/floc/{date}_floc.json",
+    "profiles": "https://avalanche.report/profiles-app/api",
+    "linea": {
+      "stations": "https://static.avalanche.report/eaws_weather_stations/linea.geojson",
+      "stationsDateTime": "https://static.avalanche.report/eaws_weather_stations/{date}/{dateTime}_linea.geojson"
+    },
     "weather": {
       "plots": "https://stations.invalid/",
       "observers": "https://stations.invalid/",
