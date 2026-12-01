@@ -34,7 +34,7 @@ import {
 } from "../../stores/bulletin";
 import { Tooltip } from "../tooltips/tooltip.tsx";
 import { useStore } from "@nanostores/react";
-import { $focusRegions, $province } from "../../appStore.ts";
+import { $province } from "../../appStore.ts";
 const AdditionalBulletinInformation = React.lazy(() =>
   import("./additional-bulletin-information.tsx").then(m => ({
     default: m.AdditionalBulletinInformation
@@ -417,7 +417,6 @@ function BulletinReport({
 }: Props) {
   const intl = useIntl();
   const province = useStore($province);
-  const focusRegions = useStore($focusRegions);
   // e.g. ES-AR downloads the combined PDF without micro-region (#816)
   const pdfByRegion = (
     config.apis.bulletin as { pdfByRegion?: Record<string, string> }
@@ -484,12 +483,15 @@ function BulletinReport({
     province0 = province0.replace(/-[^-]*$/, "");
   }
   const aws = eawsRegion(province0)?.aws?.[0];
-  // Own regions get all own weather links; neighbours only their own (if any).
-  const weatherLinkRegions = config.regionCodes.includes(province0)
-    ? focusRegions
-    : ["AT-02"].includes(province0)
-      ? [province0]
-      : [];
+  // Only the weather link of the selected micro-region's province.
+  const weatherLinkRegions = [
+    "AT-02",
+    "AT-07",
+    "IT-32-BZ",
+    "IT-32-TN"
+  ].includes(province0)
+    ? [province0]
+    : [];
 
   // Micro-regions this report covers, for the region switcher dropdown.
   // Selecting one navigates to that region (re-driving the per-region view).
