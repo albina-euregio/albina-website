@@ -626,8 +626,8 @@ function BulletinReport({
                             className={
                               "icon" +
                               (showDiff > 0
-                                ? " icon-hide-small"
-                                : " icon-show-small")
+                                ? " icon-show-small"
+                                : " icon-hide-small")
                             }
                           ></span>
                           <span className="text">
