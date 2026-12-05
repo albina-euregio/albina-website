@@ -181,11 +181,6 @@ button.snowprofile-detail__action {
   border-radius: variables.$global-radius;
   @include mixins.rollout;
 
-  span:before {
-    display: block;
-    margin-right: 0;
-  }
-
   &:hover {
     color: variables.$brand-dark;
     background-color: variables.$white;
