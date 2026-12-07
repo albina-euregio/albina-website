@@ -27,9 +27,14 @@ const BulletinStatusLine = ({ bulletins, status }: Props) => {
     )
     .flatMap(([b1, b2]) => (b2 ? [b1, b2] : [b1]))
     .map(b => b.publicationTime)
-    .filter(time => !!time)
-    .filter((time, index, self) => self.indexOf(time) === index)
-    .sort();
+    .filter((time): time is string => !!time)
+    // compare instants, not strings: sources format the same time differently
+    // (e.g. "2026-12-06T16:00:00Z" vs. "2026-12-06T16:00:00+00:00")
+    .filter(
+      (time, index, self) =>
+        self.findIndex(t => Date.parse(t) === Date.parse(time)) === index
+    )
+    .sort((a, b) => Date.parse(a) - Date.parse(b));
 
   const publicationTimes0 = publicationTimes?.[0];
   const publicationTimes1 =
