@@ -2,6 +2,9 @@ import React from "react";
 import { useIntl } from "../../i18n";
 import type { Bulletin, Status } from "../../stores/bulletin";
 import { DATE_TIME_FORMAT_SHORT } from "../../util/date";
+import { useStore } from "@nanostores/react";
+import { $focusRegions } from "../../appStore";
+import { newRegionRegex } from "../../util/newRegionRegex";
 
 interface Props {
   bulletins: [Bulletin, Bulletin?][];
@@ -10,6 +13,8 @@ interface Props {
 
 const BulletinStatusLine = ({ bulletins, status }: Props) => {
   const intl = useIntl();
+  // with ?province=, only the province's bulletins determine the publication time
+  const focusRegionsRegex = newRegionRegex(useStore($focusRegions));
 
   if (!status || status == "pending") {
     return (
@@ -23,7 +28,7 @@ const BulletinStatusLine = ({ bulletins, status }: Props) => {
   const bulletin = bulletins?.[0]?.[0];
   const publicationTimes = (bulletins ?? [])
     .filter(([b1]) =>
-      b1.regions?.some(r => r.regionID.match(config.regionsRegex))
+      b1.regions?.some(r => r.regionID?.match(focusRegionsRegex))
     )
     .flatMap(([b1, b2]) => (b2 ? [b1, b2] : [b1]))
     .map(b => b.publicationTime)
