@@ -86,12 +86,12 @@
     "saveStateSaved": "Erfolgreich gespeichert",
     "saveStateError": "Fehler beim Speichern",
     "saveStateBlocked": "Pflichtfelder wurden nicht ausgefüllt",
-    "forbidden": "",
-    "saveStateForbidden": "",
-    "deleteIncidentError": "",
-    "publishIncidentError": "",
-    "unpublishIncidentError": "",
-    "removeAttachmentError": ""
+    "forbidden": "Nicht erlaubt: {{reason}}",
+    "saveStateForbidden": "Nicht gespreichert - nicht erlaubt",
+    "deleteIncidentError": "Der Unfall konnte nicht heruntergeladen werden",
+    "publishIncidentError": "Der Unfall konnte nicht veröffentlicht werden",
+    "unpublishIncidentError": "Die Veröffentlichung des Unfalls konnte nicht rückgängig gemacht werden.",
+    "removeAttachmentError": "Der Anhang konnte nicht entfernt werden."
   },
   "incidentReport": {
     "incidentReport": "Ereignisdokumentation",
@@ -244,7 +244,7 @@
     "incidentDescriptionPublic": "Beschreibung des Lawinenereignisses veröffentlichen?",
     "incidentDescription": "Beschreibung des Lawinenereignisses",
     "weatherDescriptionPublic": "Beschreibung zum Wetter veröffentlichen?",
-    "weatherDescription": "Beschreibung Wetter",
+    "weatherDescription": "Beschreibung des Wetters",
     "avalancheDescriptionPublic": "Beschreibung der Lawine veröffentlichen?",
     "avalancheDescription": "Beschreibung der Lawine",
     "snowpackDescriptionPublic": "Beschreibung der Schneedecke veröffentlichen?",
@@ -569,8 +569,8 @@
     "RockFall": "Steinschlag"
   },
   "person": {
-    "PersonAccidental": "Zufällig",
-    "PersonControlled": "Kontrolliert"
+    "PersonAccidental": "Unbeabsichtigt",
+    "PersonControlled": "Beabsichtigt"
   },
   "explosives": {
     "Artillery": "Artillerie",
@@ -691,8 +691,8 @@
     "Low": "Gering"
   },
   "accidentalControlled": {
-    "Accidental": "Zufällig",
-    "Controlled": "Kontrolliert"
+    "Accidental": "Unbeabsichtigt",
+    "Controlled": "Beabsichtigt"
   },
   "caught": {
     "Involved": "Beteiligt",

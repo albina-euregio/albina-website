@@ -19,6 +19,14 @@
   },
   "incidentReportUI": {
     "addAttachment": "Add Attachment",
+    "attachmentPending": "Pending upload",
+    "attachmentsStaged": "Attachments will be uploaded as soon as the report has been saved.",
+    "attachmentUploading": "Uploading",
+    "attachmentsUploading": "Uploading attachments…",
+    "attachmentUploadFailed": "Upload failed",
+    "attachmentsUploadFailed": "Some attachments could not be uploaded.",
+    "retryUpload": "Retry upload",
+    "leaveWithStagedAttachments": "Some attachments have not been uploaded yet and will be lost. Leave anyway?",
     "addAvalancheProblem": "Add Avalanche Problem",
     "addGroup": "Add Group",
     "addVictim": "Add Person",
@@ -77,7 +85,13 @@
     "saveStateSaving": "Saving…",
     "saveStateSaved": "Saved successfully",
     "saveStateError": "Save failed",
-    "saveStateBlocked": "Not saved — required fields are missing"
+    "saveStateBlocked": "Not saved — required fields are missing",
+    "forbidden": "Not allowed: {{reason}}",
+    "saveStateForbidden": "Not saved — not allowed",
+    "deleteIncidentError": "The incident could not be deleted.",
+    "publishIncidentError": "The incident could not be published.",
+    "unpublishIncidentError": "The incident could not be unpublished.",
+    "removeAttachmentError": "The attachment could not be removed."
   },
   "incidentReport": {
     "incidentReport": "Incident Report",

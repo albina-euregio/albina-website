@@ -1,199 +1,199 @@
 {
   "danger-scale-1": {
     "heading": "Grau de perill 1 — Feble",
-    "text": "",
+    "text": "<p><b>Situació d'allaus generalment favorable</b></p><p>No hi ha senyals d'alarma. Les allaus només es poden desencadenar en casos aïllats, en particular en pendents extremadament inclinats.</p><p><b>Recomanacions per a les persones que practiquen activitats de muntanya fora de les pistes</b></p><p>En vessants extremadament inclinats, avançar d'un en un i vigilar el perill de caiguda.</p>",
     "img": "<img src=\"/content_files/level_1.webp\" title=\"Danger Level 1\" alt=\"Danger Level 1\" class=\"warning-level-icon\" style=\"display:block;margin:auto;max-height:100px;padding-bottom:15px;height:auto;\" />",
     "source": "false"
   },
   "danger-scale-2": {
     "heading": "Grau de perill 2 — Moderat",
-    "text": "",
+    "text": "<p><b>Situació d'allaus majoritàriament favorable</b></p><p>En casos aïllats poden aparèixer senyals d'alarma. Les allaus es poden desencadenar especialment en vessants molt inclinats, amb l'orientació i la cota altitudinal indicades a avalanche.report. Les allaus naturals de mida gran són poc probables.</p><p><b>Recomanacions per a les persones que practiquen activitats de muntanya fora de les pistes</b></p><p>Cal seleccionar amb cura les activitats fora de les pistes, especialment als vessants amb l'orientació i la cota altitudinal indicades a avalanche.report. En vessants molt inclinats, avançar d'un en un. Vigilar les estructures desfavorables del mantell nival (<a href=\"/education/avalanche-problems#persistent_weak_layers\">capes febles persistents</a>).</p></div>",
     "img": "<img src=\"/content_files/level_2.webp\" title=\"Danger Level 2\" alt=\"Danger Level 2\" class=\"warning-level-icon\" style=\"display:block;margin:auto;max-height:100px;padding-bottom:15px;height:auto;\" />",
     "source": "false"
   },
   "danger-scale-3": {
     "heading": "Grau de perill 3 — Marcat",
-    "text": "",
+    "text": "<p><b>Situació d'allaus crítica</b></p><p>Els sorolls de  whumpf i les esquerdes que es propaguen a la neu són habituals. Les allaus es poden desencadenar fàcilment, especialment en pendents pronunciats amb l'orientació i la cota indicades a avalanche.report. Es poden produir allaus naturals i desencadenaments a distància.</p><p><b>Recomanacions per a les persones que practiquen activitats de muntanya fora de les pistes</b></p><p>És la situació més crítica per a les persones que practiquen activitats de muntanya hivernal. Cal aprofitar bé el terreny i escollir el millor itinerari possible, minimitzant l'exposició al perill. Cal evitar els vessants molt pronunciats amb l'orientació i la cota indicades a avalanche.report. Es recomana a les persones sense experiència que es mantinguin a les pistes d'esquí i als itineraris senyalitzats.</p></div>",
     "img": "<img src=\"/content_files/level_3.webp\" title=\"Danger Level 3\" alt=\"Danger Level 3\" class=\"warning-level-icon\" style=\"display:block;margin:auto;max-height:100px;padding-bottom:15px;height:auto;\" />",
     "source": "false"
   },
   "danger-scale-4": {
     "heading": "Grau de perill 4 — Fort",
-    "text": "",
+    "text": "<p><b>Situació d'allaus molt crítica</b></p><p>És probable que es produeixin allaus naturals, sovint de mida gran. Les allaus es poden desencadenar fàcilment en molts vessants inclinats. Els desencadenaments a distància són habituals. Els sorolls de whumpf i les esquerdes que es propaguen pel mantell nival es produeixen sovint.</p><p><b>Recomanacions per a les persones que practiquen activitats de muntanya fora de les pistes</b></p><p>Cal mantenir-se en terrenys de pendent moderat. Cal vigilar a les zones situades per sota de les zones d'arribada d'allaus grans. Es recomana a les persones sense experiència que es mantinguin a les pistes d'esquí i als itineraris senyalitzats.</p></div>",
     "img": "<img src=\"/content_files/level_4.webp\" title=\"Danger Level 4\" alt=\"Danger Level 4\" class=\"warning-level-icon\" style=\"display:block;margin:auto;max-height:100px;padding-bottom:15px;height:auto;\" />",
     "source": "false"
   },
   "danger-scale-5": {
     "heading": "Grau de perill 5 — Extrem",
-    "text": "",
+    "text": "<p><b>Situació d'allaus extraordinària</b></p><p>S'esperen nombroses allaus naturals de mida molt gran i extremadament gran. Aquestes poden arribar a les carreteres i als nuclis habitats de la vall.</p><p><b>Recomanacions per a les persones que practiquen activitats de muntanya fora de les pistes</b></p><p>S'aconsella no practicar esports d'hivern més enllà de les pistes i els itineraris d'esquí oberts.</p></div>",
     "img": "<img src=\"/content_files/level_5.webp\" title=\"Danger Level 5\" alt=\"Danger Level 5\" class=\"warning-level-icon\" style=\"display:block;margin:auto;max-height:100px;padding-bottom:15px;height:auto;\" />",
     "source": "false"
   },
   "avalanche-frequency-none": {
     "heading": "Freqüència: Cap o quasi cap",
-    "text": "",
+    "text": "<p>La freqüència indica el nombre esperat de localitzacions propenses a allaus per a una classe específica d'estabilitat del mantell nival dins la regió de predicció. Per la classe <b>cap o gairebé cap</b>, les localitzacions amb la classe d'estabilitat<b>{stabilityClass}</b> no existeixen o són tan rares que no es consideren rellevants per a l'avaluació de l'estabilitat.</p>",
     "img": "__SIMPLE_SLIDER__|few,some,many|__END_SLIDER__",
     "source": "false"
   },
   "avalanche-frequency-few": {
     "heading": "Freqüència: Pocs",
-    "text": "",
+    "text": "<p>La freqüència indica el nombre esperat de localitzacions propenses a allaus per a una classe específica d'estabilitat del mantell nival dins la regió de predicció. Per la classe <b>pocs</b>, les localitzacions amb la classe d'estabilitat <b>{stabilityClass}</b> són rares. Tot i ser rares, el seu nombre es considera rellevant per a l'avaluació de l'estabilitat.</p>",
     "img": "__SIMPLE_SLIDER__|few,some,many|0|__END_SLIDER__",
     "source": "false"
   },
   "avalanche-frequency-some": {
     "heading": "Freqüència: Alguns",
-    "text": "",
+    "text": "<p>La freqüència indica el nombre esperat de localitzacions propenses a allaus per a una classe específica d'estabilitat del mantell nival dins la regió de predicció. Per a la classe <b>alguns</b>, les localitzacions amb la classe d'estabilitat <b>{stabilityClass}</b> solen existir en característiques de terreny específiques amb característiques comunes (ex: a prop de carenes, en barrancs).</p>",
     "img": "__SIMPLE_SLIDER__|few,some,many|1|__END_SLIDER__",
     "source": "false"
   },
   "avalanche-frequency-many": {
     "heading": "Freqüència: Alguns",
-    "text": "",
+    "text": "<p>La freqüència indica el nombre esperat de localitzacions propenses a allaus per a una classe específica d'estabilitat del mantell de neu dins la regió de predicció. Per a la classe <b>molts</b>, les localitzacions amb la classe <b>{stabilityClass}</b> són abundants.</p>",
     "img": "__SIMPLE_SLIDER__|few,some,many|2|__END_SLIDER__",
     "source": "false"
   },
   "snowpack-stability-very_poor": {
     "heading": "Estabilitat del mantell de neu: Molt pobre",
-    "text": "",
+    "text": "<p>L'estabilitat del mantell nival indica com de fàcil és desencadenar una allau. <b>Molt pobra</b> significa que les allaus es desencadenen espontàniament o que són molt fàcils de provocar accidentalment (mantell de neu molt sensible). Les allaus naturals, les esquerdes que es propaguen a la neu i els sons de whumpf són indicis clars d’una <b>molt pobra</b> estabilitat del mantell.</p><p>La freqüència i l'estabilitat del mantell nival estan estretament relacionades. La freqüència indica el nombre esperat de localitzacions propenses a allaus per a una classe d'estabilitat del mantell específica, en aquest cas <b>molt pobra</b>, dins de la regió de predicció.</p>",
     "img": "__SIMPLE_SLIDER__|very poor,poor,fair,good|0|90__END_SLIDER__",
     "source": "false"
   },
   "snowpack-stability-poor": {
     "heading": "Estabilitat del mantell de neu: Pobre",
-    "text": "",
+    "text": "<p>L'estabilitat del mantell nival indica com de fàcil és desencadenar una allau. <b>Pobra</b> significa que les allaus es poden desencadenar fàcilment, per exemple, per un sol esquiador. Els sorolls de whumpf i les esquerdes que es propaguen a la neu són senyals clars d'una <b>pobra</b> estabilitat del mantell.</p><p>La freqüència i l'estabilitat del mantell nival estan estretament relacionades. La freqüència indica el nombre esperat de localitzacions propenses a allaus per a una classe d'estabilitat del mantell específica, en aquest cas <b>pobra</b>, dins de la regió de predicció.</p>",
     "img": "__SIMPLE_SLIDER__|very poor,poor,fair,good|1|90__END_SLIDER__",
     "source": "false"
   },
   "snowpack-stability-fair": {
     "heading": "Estabilitat del mantell de neu: Regular",
-    "text": "",
+    "text": "<p>L'estabilitat del mantell nival indica com de fàcil és desencadenar una allau. <b>Regular</b>significa que és difícil desencadenar allaus. De fet, calen càrregues fortes com diversos esquiadors, explosius o la caiguda de cornises per desencadenar una allau en condicions d'estabilitat del mantell <b>regular</b>.</p><p>La freqüència i l'estabilitat del mantell nival estan estretament relacionades. La freqüència indica el nombre esperat de localitzacions propenses a allaus per a una classe d'estabilitat del mantell específica, en aquest cas <b>regular</b>, dins de la regió de predicció.</p>",
     "img": "__SIMPLE_SLIDER__|very poor,poor,fair,good|2|90__END_SLIDER__",
     "source": "false"
   },
   "snowpack-stability-good": {
     "heading": "Estabilitat del mantell de neu: Bona",
-    "text": "",
+    "text": "<p>L'estabilitat del mantell nival indica com de fàcil és desencadenar una allau. <b>Bona</b> significa condicions estables. No hi ha signes d'inestabilitat en condicions  d'estabilitat <b>bona</b> del mantell de neu.</p><p>La freqüència i l'estabilitat del mantell nival estan estretament relacionades. La freqüència indica el nombre esperat de localitzacions propenses a allaus per a una classe d'estabilitat del mantell específica, en aquest cas <b>bona</b>, dins de la regió de predicció.</p>",
     "img": "__SIMPLE_SLIDER__|very poor,poor,fair,good|3|90__END_SLIDER__",
     "source": "false"
   },
   "avalanche-size-1": {
     "heading": "Mida 1: Allau petita (purga)",
-    "text": "",
+    "text": "<p>Amb allaus d’aquesta mida, és poc probable que les persones quedin enterrades, excepte en zones d’arribada de l’allau amb característiques desfavorables del terreny (és a dir, trampes del terreny). En terrenys extremament inclinats, el perill de caure és més important que el de quedar sepultat per l’allau. Habitualment, les allaus s’aturen abans d’arribar al final del vessant.</p>",
     "img": "__SIMPLE_SLIDER__|1,2,3,4,5|0|__END_SLIDER__ <img alt=\"Small avalanche (sluff) - size 1\" class=\"wis-lzload-img\" srcset=\"https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services-150x113.jpg 150w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services-300x225.jpg 300w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services-768x576.jpg 768w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services-1024x768.jpg 1024w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services-1536x1152.jpg 1536w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services.jpg 2048w\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\">",
     "source": "false"
   },
   "avalanche-size-2": {
     "heading": "Mida 2: Allau mitjana",
-    "text": "",
+    "text": "<p>És probable que les allaus puguin enterrar, ferir o causar la mort d’una persona. Les allaus d’aquesta mida corresponen a les que habitualment poden desencadenar els esquiadors. Normalment, s’aturen al final del vessant.</p>",
     "img": "__SIMPLE_SLIDER__|1,2,3,4,5|1|__END_SLIDER__ <img alt=\"Medium avalanche - size 2\" class=\"wis-lzload-img\" srcset=\"https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services-150x100.jpg 150w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services-300x200.jpg 300w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services-768x512.jpg 768w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services-1024x683.jpg 1024w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services-1536x1024.jpg 1536w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services.jpg 2048w\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\"/>",
     "source": "false"
   },
   "avalanche-size-3": {
     "heading": "Mida 3: Allau gran",
-    "text": "",
+    "text": "<p>És probable que les allaus puguin enterrar i destruir un cotxe, malmetre un camió, destruir una construcció petita o trencar alguns arbres. Quan els esquiadors queden atrapats per allaus d’aquesta mida, la probabilitat de patir conseqüències greus és molt elevada. Les allaus poden avançar per terrenys plans (amb un pendent considerablement inferior als 30°) fins a una distància de 50 metres.</p>",
     "img": "__SIMPLE_SLIDER__|1,2,3,4,5|2|__END_SLIDER__ <img alt=\"Large avalanche - size 3\" class=\"wis-lzload-img\" srcset=\"https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services-150x113.jpg 150w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services-300x225.jpg 300w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services-768x576.jpg 768w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services-1024x768.jpg 1024w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services-1536x1152.jpg 1536w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services.jpg 2048w\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\">",
     "source": "false"
   },
   "avalanche-size-4": {
     "heading": "Mida 4: Allau molt gran",
-    "text": "",
+    "text": "<p>És probable que les allaus puguin enterrar i destruir un vagó de tren, un camió de grans dimensions, diversos edificis o una part d’un bosc. Les allaus poden avançar per terrenys plans (amb un pendent considerablement inferior als 30°) durant distàncies superiors als 50 metres i poden arribar fins al fons de la vall.</p>",
     "img": "__SIMPLE_SLIDER__|1,2,3,4,5|3|__END_SLIDER__ <img alt=\"Very large avalanche - size 4\" class=\"wis-lzload-img\" srcset=\"https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-150x100.jpg 150w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-300x201.jpg 300w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-768x514.jpg 768w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-1024x685.jpg 1024w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-1536x1028.jpg 1536w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-2048x1371.jpg 2048w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-scaled.jpg 2560w\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\">",
     "source": "false"
   },
   "avalanche-size-5": {
     "heading": "Mida 5: Allau extremadament gran",
-    "text": "",
+    "text": "<p>És probable que les allaus puguin modificar profundament el paisatge i tinguin un potencial destructiu devastador. Poden arribar fins al fons de la vall i assolir les distàncies de recorregut més grans conegudes.</p>",
     "img": "__SIMPLE_SLIDER__|1,2,3,4,5|4|__END_SLIDER__ <img alt=\"Extremely large avalanche - size 5\" class=\"wis-lzload-img\" srcset=\"https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-5_no-name_european-avalanche-warning-services-150x113.jpg 150w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-5_no-name_european-avalanche-warning-services-300x225.jpg 300w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-5_no-name_european-avalanche-warning-services-768x576.jpg 768w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-5_no-name_european-avalanche-warning-services.jpg 800w\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\">",
     "source": "false"
   },
   "problem-new_snow": {
     "heading": "Problema d'allaus: Neu recent",
-    "text": "",
+    "text": "<p>El problema d'allaus està relacionat amb la nevada actual o més recent. La quantitat de càrrega addicional que la neu nova aporta a la capa de neu existent és el factor crucial del nou problema d'estabilitat. La importància de la càrrega crítica depèn de diversos factors, com ara la temperatura o les característiques de la superfície de la neu vella.</p><p><b>Recomanacions de circulació</b><br/>Allaus de plaques de neu seca: esperar que el mantell de neu s'estabilitzi.<br/>Allaus puntuals de neu seca: el perill de caiguda és més important que el d'enterrament. Considerar les conseqüències en terreny dret.</p>",
     "img": "<img src=\"/content_files/schnee_neuschnee_0-1920.webp\" title=\"New snow\" alt=\"New snow\"  style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\"/>",
     "source": "false"
   },
   "problem-wind_slab": {
     "heading": "Problema d'allaus: Plaques de vent",
-    "text": "",
+    "text": "<p>El problema d'allaus està relacionat amb les plaques de  vent. La neu pot ser transportada pel vent amb o sense nevada simultània. </p><p><b>Recomanacions de circulació</b><br/>Evitar les acumulacions de neu pel vent en terreny inclinat, en particular en zones on el mantell passa de prim a gruixut o de dura a tova.</p>",
     "img": "<img src=\"/content_files/schnee_triebschnee_2-1920.webp\" title=\"Wind slab\" alt=\"Wind slab\"  style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\"/>",
     "source": "false"
   },
   "problem-persistent_weak_layers": {
     "heading": "Problema d'allaus: Capes febles persistents",
-    "text": "",
+    "text": "<p>El problema d’allaus està relacionat amb la presència de capes febles persistents al mantell vell. Aquestes capes febles solen estar formades per gebre de superfície enterrat, gobelets o cristalls facetats.</p><p><b>Recomanacions de circulació</b><br/>Adoptar una actitud conservadora durant la progressió i evitar els vessants grans i drets. Tenir en compte l’evolució de les condicions meteorològiques i del mantell nival a la zona. Extremar les precaucions en indrets on el mantell és prim i en les zones de transició entre un mantell prim i un de gruixut. Aquest problema és una de les principals causes de mortalitat per allaus en activitats recreatives de muntanya.</p>",
     "img": "<img src=\"/content_files/schnee_altschnee_3-1920.webp\" title=\"Persistent weak layers\" alt=\"Persistent weak layers\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\" />",
     "source": "false"
   },
   "problem-wet_snow": {
     "heading": "Problema d'allaus: Neu humida",
-    "text": "",
+    "text": "<p>El problema d’allaus està relacionat amb la pèrdua de cohesió del mantell nival a causa de la presència d’aigua líquida. L’aigua s’infiltra en el mantell com a conseqüència de la fusió de la neu o de la pluja.</p><p><b>Recomanacions de circulació</b><br/>Quan hi ha una crosta de regel, les condicions solen ser favorables durant el matí després de nits fredes amb cel serè, gràcies al regel superficial del mantell. En canvi, després de nits càlides amb cel cobert, el problema sovint ja és present a primera hora del matí. Normalment, la pluja sobre neu recent provoca l’aparició d’aquest problema gairebé de manera immediata. És fonamental escollir bé el moment de l’activitat i planificar adequadament l’itinerari. Cal tenir sempre en compte les zones d’arribada de les allaus.</p>",
     "img": "<img src=\"/content_files/schnee_nassschnee_0-1920.webp\" title=\"Wet snow\" alt=\"Wet snow\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\" />",
     "source": "false"
   },
   "problem-gliding_snow": {
     "heading": "Problema d'allaus: Lliscaments basals",
-    "text": "",
+    "text": "<p>Tot el mantell de neu llisca sobre el terreny, normalment en terrenys llisos com ara pendents herboses o zones de roques llises. L’elevada activitat d’allaus de lliscament basal està relacionada normalment amb un mantell de neu gruixut amb cap o només poques capes. Es poden produir allaus de lliscament tant amb un mantell de neu seca i freda com amb un mantell càlid. És difícil predir el desencadenament d’una allau de lliscament, tot i que les esquerdes s’obren generalment abans d’un desencadenament.</p><p><b>Recomanacions de circulació</b><br/>Evitar les zones properes a les esquerdes de lliscament.</p>",
     "img": "<img src=\"/content_files/schnee_gleitschnee_0-1920.webp\" title=\"Gliding snow\" alt=\"Gliding snow\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\" />",
     "source": "false"
   },
   "danger-pattern-DP1": {
     "heading": "pp.1 capa feble persistent profunda",
-    "text": "",
+    "text": "<p>A l'inici de l'hivern, sovint s'observen allaus de placa després de la segona nevada intensa, generalment a cota alta (>2000&nbsp;m) i a l'alta muntanya (>3000&nbsp;m) en vessants obacs i molt inclinats. Això és perquè a la tardor, després de les primeres grans nevades, segueix un llarg període de temps estable i d'altes pressions. És aleshores quan es donen les condicions ideals perquè la neu es transformi parcialment en cristalls solts, que posteriorment formaran una capa feble persistent profunda. </p><p><a href=\"https://www.youtube.com/watch?v=rdYIWWzOWWY\" target=\"_blank\" rel=\"noopener noreferrer\">Mirar vídeo al YouTube</a></p>",
     "img": "<img alt=\"dp.1 deep persistent weak layer\" class=\"panel-image\" srcset=\"https://avalanche.report/content_files/gm1.webp\"/>",
     "source": "false"
   },
   "danger-pattern-DP2": {
     "heading": "pp.2 allaus de lliscament",
-    "text": "",
+    "text": "<p>Les allaus de lliscament basal són de les més difícils de predir, ja que es poden desencadenar en qualsevol moment del dia o de la nit, fins i tot quan el mantell nival es troba en les condicions més estables. Això pot passar tant durant el dia més fred com durant el dia més càlid de l’hivern. A més, les allaus de lliscament basal no es desencadenen per una sobrecàrrega addicional.</p><p><a href=\"https://www.youtube.com/watch?v=Pnb-sSwtccc\" target=\"_blank\" rel=\"noopener noreferrer\">Mirar vídeo al YouTube</a></p>",
     "img": "<img alt=\"dp.2 gliding snow\" class=\"panel-image\" srcset=\"https://avalanche.report/content_files/gm2.webp\"/>",
     "source": "false"
   },
   "danger-pattern-DP3": {
     "heading": "pp.3 pluja a sobre la neu",
-    "text": "",
+    "text": "<p>La pluja sobre neu es considera el senyal d’alarma clàssic en la ciència de la neu i les allaus perquè, d’una banda, el seu pes addicional carrega el mantell de neu; i de l’altra, perquè es perd immediatament la fermesa del mantell. Per aquestes raons, les allaus estan assegurades. La pluja es pot produir en qualsevol moment de l’hivern. El gran avantatge és que cap senyal de perill podria ser més senzill de reconèixer.</p><p><a href=\"https://www.youtube.com/watch?v=Hegy61JcLsQ\" target=\"_blank\" rel=\"noopener noreferrer\">Mirar vídeo al YouTube</a></p>",
     "img": "<img alt=\"dp.3 rain on snow\" class=\"panel-image\" srcset=\"https://avalanche.report/content_files/gm3.webp\"/>",
     "source": "false"
   },
   "danger-pattern-DP4": {
     "heading": "pp.4 fred a sobre de temperat / temperat a sobre de fred",
-    "text": "",
+    "text": "<p>En la majoria de casos, les grans diferències de temperatura durant la nevada tenen un efecte negatiu, ja que reforcen el metamorfisme de la neu dins del mantell. Com a regla general, es forma una capa feble fina que és molt propensa a desencadenar allaus. Aquesta capa sovint es troba als vessants orientats al sud. És especialment perillosa pel fet que la capa feble no apareix immediatament després que es depositi la neu nova, sinó que es forma al llarg dels dies següents.</p><p><a href=\"https://www.youtube.com/watch?v=OQWqjRIqf3c\" target=\"_blank\" rel=\"noopener noreferrer\">Mirar vídeo al YouTube</a></p>",
     "img": "<img alt=\"dp.4 cold on warm / warm on cold\" class=\"panel-image\" srcset=\"https://avalanche.report/content_files/gm4.webp\"/>",
     "source": "false"
   },
   "danger-pattern-DP5": {
     "heading": "pp.5: nevada després d'un llarg període fred",
-    "text": "",
+    "text": "<p>Aquest és un escenari clàssic en la formació d’allaus: després d’un període prolongat de fred, comença a nevar. El problema és que les noves acumulacions de neu ventada es dipositen als vessants a sotavent, protegits del vent, sobre una superfície de neu vella de poca cohesió que habitualment conté gobelets. Les plaques de vent i les capes febles persistents estan molt mal unides entre si. El mantell està, per tant, en una situació molt inestable, a punt de desencadenar-se amb una sobrecàrrega addicional.</p><p><a href=\"https://www.youtube.com/watch?v=Eo7BJEVRMqc\" target=\"_blank\" rel=\"noopener noreferrer\" >Mirar el vídeo a YouTube.</a></p>",
     "img": "<img alt=\"dp.5 snowfall after long period of cold\" class=\"panel-image\" srcset=\"https://avalanche.report/content_files/gm5.webp\"/>",
     "source": "false"
   },
   "danger-pattern-DP6": {
     "heading": "pp.6 neu sense cohesió i vent",
-    "text": "",
+    "text": "<p>'El vent és l'arquitecte de les allaus.' Aquest proverbi clàssic de Wilhelm Paulcke dels anys 1930s continua sent vàlid fins avui. El vent influeix tant en la neu que cau com en la neu que ja ha estat dipositada. És un factor clau en la formació d'allaus. Quan la neu és seca i incohesiva, el vent la transporta, augmentant així el perill d'allaus. Com més freda és la neu transportada, més sensiblement reacciona a la càrrega addicional, perquè és molt fràgil.</p><p><a href=\"https://www.youtube.com/watch?v=CXnfPRZIIao\" target=\"_blank\" rel=\"noopener noreferrer\" >Mirar vídeo al YouTube</a></p>",
     "img": "<img alt=\"dp.6 loose snow and wind\" class=\"panel-image\" srcset=\"https://avalanche.report/content_files/gm6.webp\"/>",
     "source": "false"
   },
   "danger-pattern-DP7": {
     "heading": "pp.7 mantell de neu prim vora mantell de neu gruixut",
-    "text": "",
+    "text": "<p>Les zones en què la neu és poc profunda solen tenir una estratificació menys favorable que les que presenten un mantell profund. Això es deu a l'amplificació dels processos que es produeixen a l'interior d'un mantell de neu prim. A més, les allaus de placa són més fàcils de desencadenar on la neu és poc profunda, ja que les capes dèbils no estan tan  enterrades i són més fàcils d'activar amb càrregues addicionals. Per això, sovint s’observen desencadenaments d’allaus en zones de transició de mantell prim a gruixut.</p><p><a href=\"https://www.youtube.com/watch?v=FIZpZvthr84\" target=\"_blank\" rel=\"noopener noreferrer\" >Mirar vídeo al YouTube</a></p>",
     "img": "<img alt=\"dp.7 shallow snow next to deep snow\" class=\"panel-image\" srcset=\"https://avalanche.report/content_files/gm7.webp\"/>",
     "source": "false"
   },
   "danger-pattern-DP8": {
     "heading": "pp.8 gebre enterrat",
-    "text": "",
+    "text": "<p>El gebre de superfície és un dels tipus de neu més bells. En si mateix, no presenta cap potencial de perill. Aquest potencial només es desplega quan està enterrat per capes de neu fresques i cohesives. Llavors es torna perillós. De fet, es considera una de les capes febles més crítiques en tota la ciència de la neu i les allaus.</p><p><a href=\"https://www.youtube.com/watch?v=AYEEA14IVOk\" target=\"_blank\" rel=\"noopener noreferrer\" >Mirar vídeo al YouTube</a></p>",
     "img": "<img alt=\"dp.8 buried surface hoar\" class=\"panel-image\" srcset=\"https://avalanche.report/content_files/gm8.webp\"/>",
     "source": "false"
   },
   "danger-pattern-DP9": {
     "heading": "pp.9 neu rodona enterrada",
-    "text": "",
+    "text": "<p>Sovint es compara una capa feble dins d’un mantell de neu amb els coixinets de boles. Aquesta imatge és realment adequada només per a la neu granulada: una forma esfèrica i granular de precipitació que es diposita sovint durant els xàfecs com les tempestes de trons a la primavera. És fàcil comprendre que les acumulacions de neu que es dipositen a sobre d’una capa de neu granulada segur que no s'hi uniran bé, de manera que augmenta el perill d’allaus. La neu granulada està freqüentment distribuïda per zones molt petites. Sense examinar el mantell en si és difícil de detectar, fins i tot per a professionals. Es tracta d’un fenomen extremadament traïdor. Afortunadament, els problemes que crea són de curta durada.</p><p><a href=\"https://www.youtube.com/watch?v=X3vNbaO4lCA\" target=\"_blank\" rel=\"noopener noreferrer\" >Mirar el vídeo a YouTube</a></p>",
     "img": "<img alt=\"dp.9 buried graupel\" class=\"panel-image\" srcset=\"https://avalanche.report/content_files/gm9.webp\"/>",
     "source": "false"
   },
   "danger-pattern-DP10": {
     "heading": "pp.10 escenari de primavera",
-    "text": "",
+    "text": "<p>El perill d’allaus poques vegades és tan fàcil d’avaluar com en condicions de neu primavera estable. D’altra banda, a ple hivern rarament es registren allaus de la magnitud de les que es poden produir a la primavera. A més de l’estratificació del mantell nival, la complexa interacció entre la temperatura i la humitat de l’aire, la radiació solar i el vent hi tenen un paper fonamental. Per als esquiadors i practicants de surf de neu fora de pista, mantenir una disciplina estricta pel que fa a l’horari de l’activitat i ser flexibles en la planificació de l’itinerari és més important que mai.</p><p><a href=\"https://www.youtube.com/watch?v=MqELgeDEFxY\" target=\"_blank\" rel=\"noopener noreferrer\" >Mirar vídeo al YouTube</a></p>",
     "img": "<img alt=\"dp.10 springtime situation\" class=\"panel-image\" srcset=\"https://avalanche.report/content_files/gm10.webp\"/>",
     "source": "false"
   }

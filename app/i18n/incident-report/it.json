@@ -19,6 +19,14 @@
   },
   "incidentReportUI": {
     "addAttachment": "Aggiungi allegato",
+    "attachmentPending": "Caricamento in corso",
+    "attachmentsStaged": "Gli allegati verranno caricati non appena il report sarà stato salvato.",
+    "attachmentUploading": "Caricamento in corso",
+    "attachmentsUploading": "Caricamento allegati...",
+    "attachmentUploadFailed": "Caricamento fallito",
+    "attachmentsUploadFailed": "Non è stato possibile caricare alcuni allegati.",
+    "retryUpload": "Riprova caricamento",
+    "leaveWithStagedAttachments": "Alcuni allegati non sono ancora stati caricati e andranno persi. Vuoi procedere comunque?",
     "addAvalancheProblem": "Aggiungi problema valanghivo",
     "addGroup": "Aggiungi gruppo",
     "addVictim": "Aggiungi persona",
@@ -77,7 +85,13 @@
     "saveStateSaving": "Salvataggio in corso",
     "saveStateSaved": "Salvato con successo",
     "saveStateError": "Salvataggio fallito",
-    "saveStateBlocked": "Non salvato - campi obbligatori mancanti"
+    "saveStateBlocked": "Non salvato - campi obbligatori mancanti",
+    "forbidden": "Non permesso: {{reason}}",
+    "saveStateForbidden": "Non salvato - non permesso",
+    "deleteIncidentError": "Non è stato possibile canvellare l'evento valanghivo.",
+    "publishIncidentError": "Non è stato possibile pubblicare l'evento valanghivo.",
+    "unpublishIncidentError": "Non è stato possibile annullare la pubblicazione dell'evento valanghivo.",
+    "removeAttachmentError": "Non è stato possibile rimuovere l'allegato."
   },
   "incidentReport": {
     "incidentReport": "Rapporto sull'evento valanghivo",
@@ -180,7 +194,7 @@
     "burialDepth": "Profondità di seppellimento",
     "burialDuration": "Durata del seppellimento",
     "primaryLocationMethod": "Metodo di localizzazione primario",
-    "rescuedBy": "",
+    "rescuedBy": "Salvato/Recuperato da",
     "medicalIntervention": "Intervento medico",
     "estimatedTimeOfDeath": "Ora stimata del decesso ",
     "causeOfDeath": "Causa del decesso",
@@ -241,7 +255,7 @@
     "signsOfInstability": "Segnali d'allarme",
     "recentLoading": "Sovraccarico recente",
     "criticalWarming": "Riscaldamento critico",
-    "warningSigns": "",
+    "warningSigns": "Segnali d'allarme",
     "incidentAnalysisComment": "Commento riguardo all'analisi dell'evento",
     "uuid": "UUID",
     "dateAdded": "Data aggiunta",
@@ -438,7 +452,7 @@
     "Agriculture": "Agricoltura",
     "Livestock": "Bestiame",
     "UtilitiesTechnicalInfrastructure": "Infrastrutture tecniche o servizi di pubblica utilità",
-    "ResidentialBuilding": "",
+    "ResidentialBuilding": "Edificio residenziale",
     "Other": "Altro"
   },
   "timeAccuracy": {
@@ -731,14 +745,14 @@
   },
   "professionalCertification": {
     "None": "Nessuno",
-    "MountainGuide": "",
-    "FullSkiGuide": "",
+    "MountainGuide": "Guida alpina",
+    "FullSkiGuide": "Guida sciistica",
     "SkiInstructor": "Maestro di sci",
     "ApprenticeGuide": "Guida in corso di formazione",
-    "AlpineClubLeader": "",
-    "MountainRescuer": "",
-    "AvalancheTechnician": "",
-    "AvalancheForecaster": "",
+    "AlpineClubLeader": "Accompagnatore escursionistico CAI",
+    "MountainRescuer": "Soccorritore alpino",
+    "AvalancheTechnician": "Artificiere da valanga",
+    "AvalancheForecaster": "Previsore di valanghe",
     "Other": "Altro"
   },
   "avalancheTraining": {

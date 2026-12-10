@@ -19,6 +19,14 @@
   },
   "incidentReportUI": {
     "addAttachment": "Ajouter pièce jointe",
+    "attachmentPending": "",
+    "attachmentsStaged": "",
+    "attachmentUploading": "",
+    "attachmentsUploading": "",
+    "attachmentUploadFailed": "",
+    "attachmentsUploadFailed": "",
+    "retryUpload": "",
+    "leaveWithStagedAttachments": "",
     "addAvalancheProblem": "Ajouter situation avalancheuse typique",
     "addGroup": "Ajouter groupe",
     "addVictim": "Ajouter une personne",
@@ -77,7 +85,13 @@
     "saveStateSaving": "Enregistrer...",
     "saveStateSaved": "Enregistré avec succès",
     "saveStateError": "Échec de l'enregistrement",
-    "saveStateBlocked": "Non enregistré - champs obligatoires non renseignés"
+    "saveStateBlocked": "Non enregistré - champs obligatoires non renseignés",
+    "forbidden": "",
+    "saveStateForbidden": "",
+    "deleteIncidentError": "",
+    "publishIncidentError": "",
+    "unpublishIncidentError": "",
+    "removeAttachmentError": ""
   },
   "incidentReport": {
     "incidentReport": "Rapport d'incident",

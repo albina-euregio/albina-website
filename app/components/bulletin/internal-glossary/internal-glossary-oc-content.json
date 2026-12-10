@@ -1,19 +1,19 @@
 {
   "danger-scale-1": {
     "heading": "Grad de perilh 1 — Fèble",
-    "text": "",
+    "text": "<p><b>Situacion de lauegi generauament favorabla</b></p><p>Non i a senhaus d'alarma. Es lauegi sonque se pòden desencadiar es casi isoladi, especiaument en pales extrèmament arribentes.</p><p><b>Recomanacions entàs persones que practiquen activitats de montanha dehòra des pistes</b></p><p>En pales extrèmament arribentes, auançar d'un en un e auer compde damb eth perilh de queiguda.</p>",
     "img": "<img src=\"/content_files/level_1.webp\" title=\"Danger Level 1\" alt=\"Danger Level 1\" class=\"warning-level-icon\" style=\"display:block;margin:auto;max-height:100px;padding-bottom:15px;height:auto;\" />",
     "source": "false"
   },
   "danger-scale-2": {
     "heading": "Grad de perilh 2 — Moderat",
-    "text": "",
+    "text": "<p><b>Situacion de lauegi majoritàriament favorabla</b></p><p>En casi isoladi pòden aparéisher senhaus d’alarma. Es lauegi se pòden desencadiar sustot en pales fòrça arribentes, damb era orientacion e era còta altitudinala indicades en avalanche.report. Es lauegi naturaus de mida gran son pòc probables.</p><p><b>Recomanacions entàs persones que practiquen activitats de montanha dehòra des pistes</b></p><p>Cau seleccionar damb fòrça suenh es activitats dehòra des pistes, sustot enes pales damb era orientacion e era còta altitudinala indicades en avalanche.report. Enes pales fòrça arribentes, cau avançar d'un en un. Cau susvelhar es estructures desfavorables deth celh de nhèu(</a>coches febles persistentes).</p></div>",
     "img": "<img src=\"/content_files/level_2.webp\" title=\"Danger Level 2\" alt=\"Danger Level 2\" class=\"warning-level-icon\" style=\"display:block;margin:auto;max-height:100px;padding-bottom:15px;height:auto;\" />",
     "source": "false"
   },
   "danger-scale-3": {
     "heading": "Grad de perilh 3 — Mercat",
-    "text": "",
+    "text": "<p><b>Situacion de lauegi critica</b></p><p>Es sorrolhs de whumpf e es henedures que se propaguen ena nhèu son frequenti. Es lauegi se pòden desencadiar damb facilitat, sustot enes pales de fòrta inclinacion damb era orientacion e era còta indicades en avalanche.report. Se pòden produsir lauegi naturaus e desencadenaments a distància.</p><p><b>Recomanacions entàs persones que practiquen activitats de montanha dehòra des pistes</b></p><p>Ei era situacion mès critica entàs persones que practiquen activitats de montanha en iuèrn. Cau profitar ben eth terren e escuélher eth mielhor itinerari possible, en tot redusir ath minim era exposicion ath perilh. Cau evitar es pales fòrça inclinades damb era orientacion e era còta indicades en avalanche.report. Se recomane as persones sense experiéncia que demoren enes pistes d'esquí e enes itineraris senhalizadi.</p></div>",
     "img": "<img src=\"/content_files/level_3.webp\" title=\"Danger Level 3\" alt=\"Danger Level 3\" class=\"warning-level-icon\" style=\"display:block;margin:auto;max-height:100px;padding-bottom:15px;height:auto;\" />",
     "source": "false"
   },
