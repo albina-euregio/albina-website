@@ -2,6 +2,115 @@
 
 <!-- Update using `pnpm changelog <TAG>` before creating new tag <TAG> with git. -->
 
+## [9.5.4] - 2026-12-10
+
+### 🐛 Bug Fixes
+
+- _(bulletin)_ Show the correct "Published"/"Updated" time when a province is set
+- _(bulletin)_ Make the hide/show icons in the report match their action
+- _(bulletin)_ Show Romanian bulletins (RO)
+- _(snow profiles)_ Fix the download and external link icons
+
+### ⚙️ Miscellaneous Tasks
+
+- Update @eaws packages to v9.3.6
+
+## [9.5.3] - 2026-12-01
+
+### 🐛 Bug Fixes
+
+- _(snow profiles)_ Fix saving profiles when the profile editor is embedded by other warning services
+
+## [9.5.2] - 2026-12-01
+
+### 🐛 Bug Fixes
+
+- _(bulletin)_ Show only the weather link of the selected region's province
+- _(header)_ Close the language and menu dropdowns more reliably
+- _(header)_ Align theme and language icons
+- _(ES-AR)_ Configure snow profiles and LINEA stations
+
+## [9.5.1] - 2026-11-30
+
+### 🐛 Bug Fixes
+
+- _(bulletin)_ Show bulletins contained in several region files only once
+- _(bulletin)_ Fix mini map height in headless iframe embeds
+
+## [9.5.0] - 2026-11-30
+
+### 🚀 Features
+
+- _(ES-AR)_ Show FLOC observations on the additional information map
+
+### 🐛 Bug Fixes
+
+- _(blog)_ Use the correct publication time of WordPress posts
+- _(header)_ Don't flash the language dropdown when opening the mobile menu
+
+### ⚡ Performance
+
+- _(ES-AR)_ Load only the IGN WMS, without the basemap
+
+### ⚙️ Miscellaneous Tasks
+
+- Update LINEA to v9.4.0, MapLibre GL to v6.19.0, @eaws packages to v9.3.4
+- _(i18n)_ Update translations
+
+## [9.4.4] - 2026-11-26
+
+### 🐛 Bug Fixes
+
+- _(bulletin)_ Fall back to the English link for external bulletins
+- _(bulletin)_ Keep the "select region" hint on one line on mobile
+
+## [9.4.3] - 2026-11-25
+
+### 🚀 Features
+
+- _(incidents)_ Show seasons back to 2009/10 for Carinthia (AT-02)
+- _(weather stations)_ Add stations of Trentino (IT-32-TN)
+- _(theme)_ Remember the dark mode choice for the current session only
+- _(i18n)_ Serve Slovenian at sl.avalanche.report
+
+### 🐛 Bug Fixes
+
+- _(bulletin)_ Show the general headline when a single region is loaded
+- _(bulletin)_ Load the combined EUREGIO bulletins between 2018-12-01 and 2022-12-09
+- _(subscribe)_ Offer the active province (e.g. AT-02) as region
+- _(weather)_ Fix the bounding box of the relative snow height map
+- _(weather stations)_ Use full hours in the date picker
+- _(incidents)_ Improve the map legend on mobile
+- _(ES-AR)_ Restore the IGN base map
+
+### ⚙️ Miscellaneous Tasks
+
+- Update LINEA to v9.3.0, @eaws packages to v9.3.1
+- _(i18n)_ Update translations
+
+## [9.4.2] - 2026-11-24
+
+### ⚙️ Miscellaneous Tasks
+
+- _(i18n)_ Update translations (Slovenian)
+
+## [9.4.1] - 2026-11-24
+
+### 🚀 Features
+
+- _(blog)_ Filter by EUREGIO by default; count only new EUREGIO posts in the menu
+- _(weather stations)_ Sort the stations in the diagram flipper by micro-region from west to east
+
+### 🐛 Bug Fixes
+
+- _(bulletin)_ Allow clicking on the own micro-region in the map
+- _(incidents)_ Complete and correct German translations
+
+### ⚙️ Miscellaneous Tasks
+
+- _(education)_ Update graphics with Italian translations
+- Update license information
+
 ## [9.4.0] - 2026-11-23
 
 ### 🚀 Features
