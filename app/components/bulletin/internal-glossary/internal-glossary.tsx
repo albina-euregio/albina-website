@@ -12,12 +12,13 @@ import { mergeTranslations } from "../../../appStore";
  * @returns
  */
 export const LabeledSliderReact = ({
-  labels = [],
+  labels = "",
   initialIndex = 0,
   interactive = false,
   rotateLabelsAngle = 0
 }: {
-  labels?: string[];
+  /** comma-separated, so equal labels keep the slider from re-mounting */
+  labels?: string;
   initialIndex?: number;
   interactive?: boolean;
   rotateLabelsAngle?: number;
@@ -27,7 +28,7 @@ export const LabeledSliderReact = ({
   useEffect(() => {
     if (containerRef.current) {
       new LabeledSlider(containerRef.current, {
-        labels,
+        labels: labels ? labels.split(",") : [],
         initialIndex,
         interactive,
         rotateLabelsAngle
@@ -118,7 +119,7 @@ class InternalGlossaryReplacer {
       //const imgParts = img.split("__END_SLIDER__");
       const [sliderPart, ...rest] = img.split("__END_SLIDER__");
       const parts = sliderPart.split("|");
-      const labels = parts[1]?.split(",") ?? [];
+      const labels = parts[1] ?? "";
       const initialIndex = parts[2] ? parseInt(parts[2], 10) : 0;
       const rotateLabelsAngle = parts[3] ? parseInt(parts[3], 10) : 0;
       return (
