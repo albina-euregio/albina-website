@@ -45,18 +45,22 @@ function Menu(props: Props) {
   const [numberNewPosts, setNumberNewPosts] = useState(0);
 
   useEffect(() => {
-    (async () => {
-      if (!props.entries.some(e => e.showNumberNewPosts)) return;
-      const posts = await BlogPostPreviewItem.loadBlogPosts(
-        window.config.blogs.filter(
-          cfg =>
-            cfg.lang === lang &&
-            cfg.regions.some(r => config.regionCodes.includes(r))
-        )
-      );
+    if (!props.entries.some(e => e.showNumberNewPosts)) return;
+    let ignore = false;
+    void BlogPostPreviewItem.loadBlogPosts(
+      window.config.blogs.filter(
+        cfg =>
+          cfg.lang === lang &&
+          cfg.regions.some(r => config.regionCodes.includes(r))
+      )
+    ).then(posts => {
+      if (ignore) return;
       const postItems = posts.map(([, p]) => p).flat();
       setNumberNewPosts(postItems.filter(p => Date.now() < p.newUntil).length);
-    })();
+    });
+    return () => {
+      ignore = true;
+    };
   }, [lang, props.entries]);
 
   const testActive = (e: Entry, recursive = true) => {
