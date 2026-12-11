@@ -83,11 +83,18 @@ const format = computed($locale, code => ({
   }
 }));
 
-export function useIntl() {
-  const locale = useStore($locale);
-  const t = useStore($messages);
-  const formatter = useStore(format);
+/** One shared intl object per locale/messages, stable across renders. */
+const $intl = computed([$locale, $messages, format], createIntl);
 
+export function useIntl() {
+  return useStore($intl);
+}
+
+function createIntl(
+  locale: StoreValue<typeof $locale>,
+  t: StoreValue<typeof $messages>,
+  formatter: StoreValue<typeof format>
+) {
   function formatNumberUnit(
     value: number | undefined | null,
     unit?: string,
@@ -131,7 +138,7 @@ export function useIntl() {
     formatMessage
   };
 }
-export type AlbinaIntl = ReturnType<typeof useIntl>;
+export type AlbinaIntl = ReturnType<typeof createIntl>;
 
 type FormattedMessageProps =
   | {
