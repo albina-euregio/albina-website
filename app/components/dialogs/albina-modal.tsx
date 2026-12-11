@@ -12,20 +12,16 @@ export interface ModalProps {
 }
 
 // https://blog.logrocket.com/creating-reusable-pop-up-modal-react/
-const Modal: React.FC<ModalProps> = ({
+const Modal = ({
   isOpen,
   onClose,
   children,
   width,
   skipOpenAnimation
-}) => {
-  const [isModalOpen, setModalOpen] = useState(isOpen);
+}: ModalProps) => {
   const modalRef = useRef<HTMLDialogElement | null>(null);
 
-  const requestClose = () => {
-    onClose?.();
-    setModalOpen(false);
-  };
+  const requestClose = () => onClose?.();
 
   const handleClick = (event: React.MouseEvent<HTMLDialogElement>) => {
     if (event.target === modalRef.current) {
@@ -41,14 +37,10 @@ const Modal: React.FC<ModalProps> = ({
   };
 
   useEffect(() => {
-    setModalOpen(isOpen);
-  }, [isOpen]);
-
-  useEffect(() => {
     const modalElement = modalRef.current;
 
     if (modalElement) {
-      if (isModalOpen) {
+      if (isOpen) {
         if (skipOpenAnimation) {
           // Suppress transitions just for the opening style change: flush
           // styles while the class is set, then drop it again so closing still
@@ -65,7 +57,7 @@ const Modal: React.FC<ModalProps> = ({
       }
     }
     // oxlint-disable-next-line eslint-plugin-react-hooks/exhaustive-deps (skipOpenAnimation only matters when opening)
-  }, [isModalOpen]);
+  }, [isOpen]);
 
   return (
     <dialog
@@ -85,7 +77,7 @@ const Modal: React.FC<ModalProps> = ({
 
 export default Modal;
 
-export const ModalImage: React.FC<{ children: React.ReactNode }> = props => {
+export const ModalImage = (props: { children: React.ReactNode }) => {
   const [isOpen, setOpen] = useState(false);
   return (
     <>
