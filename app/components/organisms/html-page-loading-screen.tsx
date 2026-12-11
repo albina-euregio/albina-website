@@ -27,7 +27,8 @@ export function useSlowLoading(timeout = 5000) {
   const [slowLoading, setSlowLoading] = useState(false);
   useEffect(() => {
     setSlowLoading(Date.now() - loadingStart > timeout);
-    setTimeout(() => setSlowLoading(true), timeout);
-  }, [loadingStart, setSlowLoading, timeout]);
+    const timer = setTimeout(() => setSlowLoading(true), timeout);
+    return () => clearTimeout(timer);
+  }, [loadingStart, timeout]);
   return [slowLoading, setLoadingStart] as const;
 }
