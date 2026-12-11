@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useEffectEvent, useRef } from "react";
 import {
   GeoJSONSource,
   Map as MlMap,
@@ -101,7 +101,7 @@ function IncidentMapLibreMap({ incidents, onIncidentSelected }: Props) {
     type: "FeatureCollection",
     features: []
   });
-  const onIncidentSelectedRef = useRef(onIncidentSelected);
+  const onIncidentSelectedEvent = useEffectEvent(onIncidentSelected);
   const focusRegions = useStore($focusRegions);
   const intl = useIntl();
   const messages = useIncidentReportMessages();
@@ -159,10 +159,6 @@ function IncidentMapLibreMap({ incidents, onIncidentSelected }: Props) {
   );
 
   useEffect(() => {
-    onIncidentSelectedRef.current = onIncidentSelected;
-  }, [onIncidentSelected]);
-
-  useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
     const bounds = padBounds(eawsRegionsBounds(focusRegions), 0.1);
@@ -191,7 +187,7 @@ function IncidentMapLibreMap({ incidents, onIncidentSelected }: Props) {
 
       map.on("click", CIRCLE_LAYER_ID, e => {
         const id = e.features?.[0]?.properties?.id;
-        if (typeof id === "string") onIncidentSelectedRef.current(id);
+        if (typeof id === "string") onIncidentSelectedEvent(id);
       });
       map.on("mouseenter", CIRCLE_LAYER_ID, () => {
         map.getCanvas().style.cursor = "pointer";

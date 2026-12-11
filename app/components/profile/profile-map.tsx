@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useEffectEvent, useRef } from "react";
 import {
   GeoJSONSource,
   Map as MlMap,
@@ -104,7 +104,7 @@ function SnowProfileMapLibreMap({
     type: "FeatureCollection",
     features: []
   });
-  const onSnowProfileSelectedRef = useRef(onSnowProfileSelected);
+  const onSnowProfileSelectedEvent = useEffectEvent(onSnowProfileSelected);
   const focusRegions = useStore($focusRegions);
   const intl = useIntl();
 
@@ -160,10 +160,6 @@ function SnowProfileMapLibreMap({
   );
 
   useEffect(() => {
-    onSnowProfileSelectedRef.current = onSnowProfileSelected;
-  }, [onSnowProfileSelected]);
-
-  useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
     const bounds = padBounds(eawsRegionsBounds(focusRegions), 0.1);
@@ -192,7 +188,7 @@ function SnowProfileMapLibreMap({
 
       map.on("click", CIRCLE_LAYER_ID, e => {
         const id = e.features?.[0]?.properties?.id;
-        if (typeof id === "string") onSnowProfileSelectedRef.current(id);
+        if (typeof id === "string") onSnowProfileSelectedEvent(id);
       });
       map.on("mouseenter", CIRCLE_LAYER_ID, () => {
         map.getCanvas().style.cursor = "pointer";

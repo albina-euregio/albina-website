@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { useIntl } from "../i18n";
 import {
   prefetchStationData,
@@ -160,15 +160,11 @@ function StationDashboard() {
   } = useStationData();
   const setActiveRegion = (region: string) =>
     setStoreActiveRegion(region === "all" ? "" : region);
-  const loadRef = useRef(loadStationData);
+  const loadEvent = useEffectEvent(loadStationData);
   useHiddenFooter();
 
   useEffect(() => {
-    loadRef.current = loadStationData;
-  }, [loadStationData]);
-
-  useEffect(() => {
-    loadRef.current({ dateTime: parseDateTimeSearchParam(dateTimeQuery) });
+    loadEvent({ dateTime: parseDateTimeSearchParam(dateTimeQuery) });
   }, [dateTimeQuery]);
 
   useEffect(() => {

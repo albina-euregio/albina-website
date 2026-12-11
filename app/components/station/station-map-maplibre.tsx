@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   GeoJSONSource,
   type IControl,
@@ -398,10 +398,13 @@ function MapLibreMap({
     type: "FeatureCollection",
     features: []
   });
-  // Held in a ref so the layer click handler always calls the latest callback.
-  const onMarkerSelectedRef = useRef(onMarkerSelected);
-  // Latest toggle pair, so the once-mounted control switches the current modes.
-  const pinDisplayModesRef = useRef(pinDisplayModes);
+  const onMarkerSelectedEvent = useEffectEvent(onMarkerSelected);
+  const togglePinMode = useEffectEvent(() =>
+    setPinMode(mode => {
+      const [a, b] = pinDisplayModes;
+      return mode === a ? b : a;
+    })
+  );
   // The once-mounted show/hide-pins control, kept in a ref so a later effect can
   // refresh its icon/label when the displayed state or the locale change.
   const pinsControlRef = useRef<StationPinsControl | null>(null);
@@ -412,14 +415,6 @@ function MapLibreMap({
   const otherPinMode =
     pinDisplayModes[0] === pinMode ? pinDisplayModes[1] : pinDisplayModes[0];
   const pinsControlShown = PIN_MODE_RANK[pinMode] > PIN_MODE_RANK[otherPinMode];
-
-  useEffect(() => {
-    onMarkerSelectedRef.current = onMarkerSelected;
-  }, [onMarkerSelected]);
-
-  useEffect(() => {
-    pinDisplayModesRef.current = pinDisplayModes;
-  }, [pinDisplayModes]);
 
   // Initialize the map once: basemap, source + layers, the hover tooltip and a
   // ResizeObserver. The data itself is kept in sync by the effect below.
@@ -506,14 +501,8 @@ function MapLibreMap({
       });
 
       // Show/hide-pins control: switches between the two configured modes,
-      // re-filtering the data. The once-mounted control stays valid (reading
-      // the latest modes via ref); the effect below refreshes its label.
-      const control = new StationPinsControl(() =>
-        setPinMode(mode => {
-          const [a, b] = pinDisplayModesRef.current;
-          return mode === a ? b : a;
-        })
-      );
+      // re-filtering the data. The effect below refreshes its label.
+      const control = new StationPinsControl(() => togglePinMode());
       map.addControl(control, "top-left");
       pinsControlRef.current = control;
       control.update(
@@ -528,7 +517,7 @@ function MapLibreMap({
       for (const layer of markerLayers) {
         map.on("click", layer, e => {
           const id = e.features?.[0]?.properties?.id;
-          if (typeof id === "string") onMarkerSelectedRef.current(id);
+          if (typeof id === "string") onMarkerSelectedEvent(id);
         });
         map.on("mouseenter", layer, () => {
           map.getCanvas().style.cursor = "pointer";
