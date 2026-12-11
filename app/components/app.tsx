@@ -76,7 +76,7 @@ const RouteStaticPage = () => {
 const App = () => {
   const page = useStore($router);
   useEffect(() => {
-    window.addEventListener("orientationchange", () => {
+    const onOrientationChange = () =>
       document.body.animate(
         [
           { opacity: "0", easing: "ease-out" },
@@ -86,8 +86,10 @@ const App = () => {
           duration: window["scroll_duration"]
         }
       );
-    });
-  });
+    window.addEventListener("orientationchange", onOrientationChange);
+    return () =>
+      window.removeEventListener("orientationchange", onOrientationChange);
+  }, []);
 
   // Follow the stores, not the URL: navigation drops the query params (#726).
   const province = useStore($province);
