@@ -53,7 +53,7 @@ const StaticPageLinkbox = React.lazy(
   () => import("../views/staticPageLinkbox")
 );
 const Archive = React.lazy(() => import("../views/archive"));
-const Linktree = React.lazy(() => import("../views/linkTree.jsx"));
+const Linktree = React.lazy(() => import("../views/linkTree"));
 const Glossary = React.lazy(() => import("../views/glossary"));
 const StaticPage = React.lazy(() => import("../views/staticPage"));
 
