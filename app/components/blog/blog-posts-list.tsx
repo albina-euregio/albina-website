@@ -15,10 +15,10 @@ export default function BlogPostsList({ posts, handleChangeCategory }: Props) {
   const havePictures = posts.some(i => i.image);
   return (
     <div>
-      {posts.map((item, i) => {
+      {posts.map(item => {
         return (
           <a
-            key={i}
+            key={`${item.blogName}/${item.postId}`}
             href={`/blog/${item.blogName}/${item.postId}`}
             className="linkbox linkbox-blog-feature"
           >

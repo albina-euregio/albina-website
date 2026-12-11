@@ -12,8 +12,8 @@ export default function CategoryList({
   if (Array.isArray(categories) && categories.length > 0) {
     return (
       <ul className="list-inline blog-list-labels">
-        {categories.map((category, i) => (
-          <li key={i} onClick={e => handleChangeCategory?.(category, e)}>
+        {categories.map(category => (
+          <li key={category} onClick={e => handleChangeCategory?.(category, e)}>
             <span className="label">{category}</span>
           </li>
         ))}
