@@ -23,10 +23,10 @@ const PARAMETER_ICON_CLASSES: Partial<Record<ParameterType, string>> = {
   VW_MAX: "icon-wind-gust"
 };
 
-const StationMapCockpit: React.FC<StationMapCockpitProps> = ({
+const StationMapCockpit = ({
   selectedParameter,
   onParameterChange
-}) => {
+}: StationMapCockpitProps) => {
   const intl = useIntl();
 
   useEffect(() => {

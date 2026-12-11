@@ -14,7 +14,7 @@ export function useStationId() {
   ] as const;
 }
 
-export const WeatherStationDialog: React.FC<Props> = props => (
+export const WeatherStationDialog = (props: Props) => (
   <Modal
     isOpen={!!props.stationId}
     onClose={() => props.setStationId("")}

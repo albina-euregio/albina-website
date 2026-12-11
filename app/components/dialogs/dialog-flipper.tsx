@@ -85,11 +85,15 @@ export function useDialogFlipper<T extends { id: string }>(
 }
 
 /** Previous/next arrows, placed in the top right corner of the dialog. */
-export const DialogFlipperButtons: React.FC<{
+export const DialogFlipperButtons = ({
+  flipper,
+  previousLabel,
+  nextLabel
+}: {
   flipper: DialogFlipper<unknown>;
   previousLabel: string;
   nextLabel: string;
-}> = ({ flipper, previousLabel, nextLabel }) => (
+}) => (
   <div className="modal-flipper">
     <button
       type="button"
