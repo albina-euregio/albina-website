@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { FormattedDate, FormattedMessage } from "../../i18n";
 import Timeline from "./timeline.jsx";
 import { Tooltip } from "../tooltips/tooltip";
@@ -33,7 +33,6 @@ const DOMAIN_LEGEND_CLASSES = {
 };
 
 const WeatherMapCockpit = () => {
-  const [lastRedraw, setLastRedraw] = useState(+new Date());
   const domainId = useStore(store.domainId);
   const timeRange = useStore(store.timeRange);
   const nextUpdateTime = useStore(store.nextUpdateTime);
@@ -41,23 +40,15 @@ const WeatherMapCockpit = () => {
   const domainConfig = useStore(store.domainConfig);
 
   useEffect(() => {
-    window.addEventListener("resize", redraw);
-    adaptVH();
-    document?.querySelector("body").classList.remove("layer-selector-open");
-    return () => {
-      window.removeEventListener("resize", redraw);
+    const adaptVH = () => {
+      const vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty("--vh", `${vh}px`);
     };
-  }, []);
-
-  const redraw = () => {
-    setLastRedraw(+new Date());
+    window.addEventListener("resize", adaptVH);
     adaptVH();
-  };
-
-  const adaptVH = () => {
-    const vh = window.innerHeight * 0.01;
-    document.documentElement.style.setProperty("--vh", `${vh}px`);
-  };
+    document.body.classList.remove("layer-selector-open");
+    return () => window.removeEventListener("resize", adaptVH);
+  }, []);
 
   const handleEvent = (type, value) => {
     const body = document?.querySelector("body");
@@ -300,11 +291,7 @@ const WeatherMapCockpit = () => {
     );
   };
 
-  const classes = [
-    "map-cockpit",
-    "weather-map-cockpit",
-    "lastRedraw-" + lastRedraw
-  ];
+  const classes = ["map-cockpit", "weather-map-cockpit"];
 
   return (
     <div role="button" key="map-cockpit" className={classes.join(" ")}>

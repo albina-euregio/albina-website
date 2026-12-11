@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useIntl } from "../../i18n";
 import {
   AVAILABLE_PARAMETERS,
@@ -28,15 +28,9 @@ const StationMapCockpit: React.FC<StationMapCockpitProps> = ({
   onParameterChange
 }) => {
   const intl = useIntl();
-  const [lastRedraw, setLastRedraw] = useState(+new Date());
 
   useEffect(() => {
-    const handleResize = () => setLastRedraw(+new Date());
-    window.addEventListener("resize", handleResize);
-    document?.querySelector("body").classList.remove("layer-selector-open");
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
+    document.body.classList.remove("layer-selector-open");
   }, []);
 
   const activeParameter =
@@ -101,12 +95,7 @@ const StationMapCockpit: React.FC<StationMapCockpitProps> = ({
     );
   });
 
-  const classes = [
-    "map-cockpit",
-    "weather-map-cockpit",
-    "station-map-cockpit",
-    "lastRedraw-" + lastRedraw
-  ];
+  const classes = ["map-cockpit", "weather-map-cockpit", "station-map-cockpit"];
 
   const activeIconClass = PARAMETER_ICON_CLASSES[activeParameter.id];
   const activeSpanClasses = ["layer-select"];
