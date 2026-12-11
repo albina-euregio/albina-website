@@ -8,13 +8,18 @@ export default function BulletinGlossaryText({
   text: string;
   locale: EnabledLanguages;
 }) {
-  const [withGlossary, setWithGlossary] = useState<string | ReactNode[]>(text);
+  const [withGlossary, setWithGlossary] = useState<ReactNode>(text);
   useEffect(() => {
-    try {
-      findGlossaryStrings(text, locale).then(g => setWithGlossary(g));
-    } catch (e) {
-      console.warn(e);
-    }
+    let ignore = false;
+    findGlossaryStrings(text, locale).then(
+      g => {
+        if (!ignore) setWithGlossary(g);
+      },
+      e => console.warn(e)
+    );
+    return () => {
+      ignore = true;
+    };
   }, [locale, text]);
   return <>{withGlossary}</>;
 }

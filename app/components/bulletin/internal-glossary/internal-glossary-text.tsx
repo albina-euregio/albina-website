@@ -12,15 +12,18 @@ export default function BulletinInternalGlossaryText({
   textKey: string;
   glossaryParams?: Record<string, string>;
 }) {
-  const [withGlossary, setWithGlossary] = useState<string | ReactNode[]>(text);
+  const [withGlossary, setWithGlossary] = useState<ReactNode>(text);
   useEffect(() => {
-    try {
-      findGlossaryStrings(text, locale, textKey, glossaryParams).then(g =>
-        setWithGlossary(g)
-      );
-    } catch (e) {
-      console.warn(e);
-    }
+    let ignore = false;
+    findGlossaryStrings(text, locale, textKey, glossaryParams).then(
+      g => {
+        if (!ignore) setWithGlossary(g);
+      },
+      e => console.warn(e)
+    );
+    return () => {
+      ignore = true;
+    };
   }, [locale, textKey, text, glossaryParams]);
   return <>{withGlossary}</>;
 }
