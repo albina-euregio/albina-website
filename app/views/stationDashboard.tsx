@@ -167,25 +167,26 @@ function StationDashboard() {
     loadEvent({ dateTime: parseDateTimeSearchParam(dateTimeQuery) });
   }, [dateTimeQuery]);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
-      ) {
-        return;
-      }
-      const ps = AVAILABLE_PARAMETERS;
-      const index = ps.findIndex(p => p.id === selectedParameter);
-      if (e.key === "n") {
-        setSelectedParameter(ps[(index + 1) % ps.length].id);
-      } else if (e.key === "p") {
-        setSelectedParameter(ps[(index - 1 + ps.length) % ps.length].id);
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+  const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    if (
+      e.target instanceof HTMLInputElement ||
+      e.target instanceof HTMLTextAreaElement
+    ) {
+      return;
+    }
+    const ps = AVAILABLE_PARAMETERS;
+    const index = ps.findIndex(p => p.id === selectedParameter);
+    if (e.key === "n") {
+      setSelectedParameter(ps[(index + 1) % ps.length].id);
+    } else if (e.key === "p") {
+      setSelectedParameter(ps[(index - 1 + ps.length) % ps.length].id);
+    }
   });
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => onKeyDown(e);
+    document.addEventListener("keydown", listener);
+    return () => document.removeEventListener("keydown", listener);
+  }, []);
 
   const selectedRegion = config.stationRegions.includes(activeRegion)
     ? activeRegion

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo } from "react";
+import React, { useCallback, useEffect, useEffectEvent, useMemo } from "react";
 import { useSwipeable } from "react-swipeable";
 
 /** Horizontal swipe distance in px that counts as a flip. */
@@ -53,27 +53,28 @@ export function useDialogFlipper<T extends { id: string }>(
     if (nextItem) setId(nextItem.id);
   }, [nextItem, setId]);
 
+  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    if (
+      event.target instanceof HTMLInputElement ||
+      event.target instanceof HTMLTextAreaElement ||
+      event.target instanceof HTMLSelectElement
+    ) {
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      previous();
+    } else if (event.key === "ArrowRight") {
+      next();
+    } else {
+      return;
+    }
+    event.preventDefault();
+  });
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.target instanceof HTMLInputElement ||
-        event.target instanceof HTMLTextAreaElement ||
-        event.target instanceof HTMLSelectElement
-      ) {
-        return;
-      }
-      if (event.key === "ArrowLeft") {
-        previous();
-      } else if (event.key === "ArrowRight") {
-        next();
-      } else {
-        return;
-      }
-      event.preventDefault();
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [previous, next]);
+    const listener = (event: KeyboardEvent) => onKeyDown(event);
+    document.addEventListener("keydown", listener);
+    return () => document.removeEventListener("keydown", listener);
+  }, []);
 
   const swipeHandlers = useSwipeable({
     onSwipedLeft: () => (canSwipe?.("left") ?? true) && next(),
