@@ -43,7 +43,7 @@ function Archive() {
   const [bulletinStatus, setBulletinStatus] = useState(
     {} as Record<ReturnType<Temporal.PlainDate["toString"]>, BulletinStatus>
   );
-  const [dates, setDates] = useState([] as Temporal.PlainDate[]);
+  const dates = useMemo(() => getDatesInMonth(year, month), [year, month]);
   const [region, setRegion] = [
     router?.search?.region || "",
     (region: string) => redirectPageQuery({ region })
@@ -54,32 +54,32 @@ function Archive() {
     [month, year, focusRegions]
   );
 
-  if (["de", "en"].includes(router?.search?.language || "")) {
-    setLanguage(router?.search?.language);
-  }
+  const languageParam = router?.search?.language;
+  useEffect(() => {
+    if (["de", "en"].includes(languageParam || "")) {
+      void setLanguage(languageParam);
+    }
+  }, [languageParam]);
 
   useEffect(() => {
-    const dates = getDatesInMonth(year, month);
-    dates.forEach(date => {
-      if (date.toString() >= "2018-12-01" && region) {
-        getRegionBulletinStatus(date, region).then(status =>
-          setBulletinStatus(s => ({ ...s, [date.toString()]: status }))
-        );
-      } else if (date.toString() >= "2018-12-01") {
-        new BulletinCollection(date, lang)
-          .loadStatus()
-          .then(status =>
-            setBulletinStatus(s => ({ ...s, [date.toString()]: status }))
-          );
-      } else {
-        getArchiveBulletinStatus(date).then(status =>
-          setBulletinStatus(s => ({ ...s, [date.toString()]: status }))
-        );
-      }
-    });
-    setDates(dates);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [month, year, setDates, region, lang]);
+    let ignore = false;
+    for (const date of dates) {
+      const status =
+        date.toString() >= "2018-12-01" && region
+          ? getRegionBulletinStatus(date, region, lang)
+          : date.toString() >= "2018-12-01"
+            ? new BulletinCollection(date, lang).loadStatus()
+            : getArchiveBulletinStatus(date, lang);
+      status.then(status => {
+        if (!ignore) {
+          setBulletinStatus(s => ({ ...s, [date.toString()]: status }));
+        }
+      });
+    }
+    return () => {
+      ignore = true;
+    };
+  }, [dates, region, lang]);
 
   function isDateShown(d: Temporal.PlainDate): boolean {
     const status = bulletinStatus[d.toString()];
@@ -230,46 +230,48 @@ function Archive() {
       </section>
     </>
   );
-
-  async function getRegionBulletinStatus(
-    date: Temporal.PlainDate,
-    region: string
-  ): Promise<RegionBulletinStatus> {
-    const collection = new BulletinCollection(date, lang);
-    await collection.load();
-    return {
-      $type: "RegionBulletinStatus",
-      status: collection.status,
-      bulletin: collection.getBulletinForBulletinOrRegion(region)
-    };
-  }
-
-  async function getArchiveBulletinStatus(
-    date: Temporal.PlainDate
-  ): Promise<LegacyBulletinStatus> {
-    const [at07, it32bz, it32tn] = await Promise.all([
-      fetchExists(
-        `${config.apis.bulletin.archive}tyrol/pdf/${date}_0730_lwdtirol_lagebericht.pdf`
-      ),
-      fetchExists(
-        `${config.apis.bulletin.archive}south_tyrol/pdf/${date}.${lang === "it" ? "it" : "de"}.pdf`
-      ),
-      fetchExists(
-        `${config.apis.bulletin.archive}trentino/pdf/${date}_valanghe_it.pdf`
-      )
-    ]);
-    return {
-      $type: "LegacyBulletinStatus",
-      status: {
-        "AT-07": at07 ? at07.url : undefined,
-        "IT-32-BZ": it32bz ? it32bz.url : undefined,
-        "IT-32-TN": it32tn ? it32tn.url : undefined
-      }
-    };
-  }
 }
 
 export default Archive;
+
+async function getRegionBulletinStatus(
+  date: Temporal.PlainDate,
+  region: string,
+  lang: string
+): Promise<RegionBulletinStatus> {
+  const collection = new BulletinCollection(date, lang);
+  await collection.load();
+  return {
+    $type: "RegionBulletinStatus",
+    status: collection.status,
+    bulletin: collection.getBulletinForBulletinOrRegion(region)
+  };
+}
+
+async function getArchiveBulletinStatus(
+  date: Temporal.PlainDate,
+  lang: string
+): Promise<LegacyBulletinStatus> {
+  const [at07, it32bz, it32tn] = await Promise.all([
+    fetchExists(
+      `${config.apis.bulletin.archive}tyrol/pdf/${date}_0730_lwdtirol_lagebericht.pdf`
+    ),
+    fetchExists(
+      `${config.apis.bulletin.archive}south_tyrol/pdf/${date}.${lang === "it" ? "it" : "de"}.pdf`
+    ),
+    fetchExists(
+      `${config.apis.bulletin.archive}trentino/pdf/${date}_valanghe_it.pdf`
+    )
+  ]);
+  return {
+    $type: "LegacyBulletinStatus",
+    status: {
+      "AT-07": at07 ? at07.url : undefined,
+      "IT-32-BZ": it32bz ? it32bz.url : undefined,
+      "IT-32-TN": it32tn ? it32tn.url : undefined
+    }
+  };
+}
 
 function getDatesInMonth(year: number, month: number): Temporal.PlainDate[] {
   const startDate =
