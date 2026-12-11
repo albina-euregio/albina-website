@@ -8,7 +8,7 @@ window.iFrameResizer = {
 };
 if (window.self !== window.top) import("@iframe-resizer/child");
 
-import { $headless, $province, setLanguage } from "../appStore";
+import { $headless, $province, type Language, setLanguage } from "../appStore";
 import Page from "./page";
 
 import "../css/style.scss"; // CSS overrides
@@ -57,20 +57,24 @@ const Linktree = React.lazy(() => import("../views/linkTree"));
 const Glossary = React.lazy(() => import("../views/glossary"));
 const StaticPage = React.lazy(() => import("../views/staticPage"));
 
+const Redirect = ({ to }: { to: "home" | "weatherMap" | "moreArchive" }) => {
+  useEffect(() => redirectPage($router, to), [to]);
+  return null;
+};
+
 const RouteStaticPage = () => {
   const page = useStore($router);
-  //console.log("SwtichLang", params);
-
-  if (
+  const languageName =
     (page?.route === "staticName" || page?.route === "staticSegmentName") &&
-    page?.params?.name &&
-    /^([a-z]{2})$/.test(page?.params?.name)
-  ) {
-    setLanguage(page.params.name);
-    redirectPage($router, "home");
-    return;
-  }
-  return <StaticPage />;
+    /^([a-z]{2})$/.test(page?.params?.name ?? "")
+      ? page.params.name
+      : undefined;
+
+  useEffect(() => {
+    if (languageName) void setLanguage(languageName as Language);
+  }, [languageName]);
+
+  return languageName ? <Redirect to="home" /> : <StaticPage />;
 };
 
 const App = () => {
@@ -124,8 +128,7 @@ const App = () => {
       case "snowProfiles":
         return <SnowProfileDashboard />;
       case "weather":
-        redirectPage($router, "weatherMap");
-        break;
+        return <Redirect to="weatherMap" />;
       case "weatherMap":
       case "weatherMapDomain":
       case "weatherMapDomainTimestamp":
@@ -153,8 +156,7 @@ const App = () => {
       case "moreLinkTree":
         return <Linktree />;
       case "archive":
-        redirectPage($router, "moreArchive");
-        break;
+        return <Redirect to="moreArchive" />;
       case "educationGlossary":
         return <Glossary />;
       case "educationStar":
