@@ -65,15 +65,18 @@ const Bulletin = () => {
       : undefined;
   const [slowLoading, setLoadingStart] = useSlowLoading();
   const { problems } = useProblems();
-  const [region, setRegion] = useState("");
+  const region = router.search.region ?? "";
   const [latest, setLatest] = useState<Temporal.PlainDate | null>(null);
   const [status, setStatus] = useState<Status>();
   const [collection, setCollection] = useState<BulletinCollection>();
   const [selectedTimePeriod, setSelectedTimePeriod] =
     useState<string>("earlier");
-  if (["de", "en", "sl"].includes(router.search.language || "")) {
-    setLanguage(router.search.language as Language);
-  }
+  const languageParam = router.search.language;
+  useEffect(() => {
+    if (["de", "en", "sl"].includes(languageParam || "")) {
+      void setLanguage(languageParam as Language);
+    }
+  }, [languageParam]);
   const headless = useStore($headless);
 
   useEffect(() => {
@@ -136,8 +139,6 @@ const Bulletin = () => {
     };
   }, [dateKey, lang, setLoadingStart]);
 
-  useEffect(() => setRegion(router.search.region), [router.search]);
-
   const handleSelectRegion = (id: string) => {
     // Always replace the history entry (redirect, not push). Using openPage
     // (push) for the first selection produced a visible full re-render/blank
@@ -177,16 +178,23 @@ const Bulletin = () => {
     return () => pageAll?.removeAttribute("data-bulletin-version");
   }, []);
 
-  if (headless) {
-    document.getElementById("page-all").classList.add("headless");
-  }
-  if (router.search["map-ratio"]) {
+  useEffect(() => {
+    if (!headless) return;
+    const pageAll = document.getElementById("page-all");
+    pageAll?.classList.add("headless");
+    return () => pageAll?.classList.remove("headless");
+  }, [headless]);
+
+  const mapRatio = router.search["map-ratio"];
+  useEffect(() => {
+    if (!mapRatio) return;
     document.body.classList.add("with-custom-ratio");
-    document.documentElement.style.setProperty(
-      "--desktop-map-ratio",
-      router.search["map-ratio"] ?? "1/1"
-    );
-  }
+    document.documentElement.style.setProperty("--desktop-map-ratio", mapRatio);
+    return () => {
+      document.body.classList.remove("with-custom-ratio");
+      document.documentElement.style.removeProperty("--desktop-map-ratio");
+    };
+  }, [mapRatio]);
 
   return (
     <>

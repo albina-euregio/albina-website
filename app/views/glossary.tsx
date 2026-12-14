@@ -101,7 +101,13 @@ export default function Glossary() {
   const [glossary, setGlossary] = useState<[Lang, GlossaryEntry[]]>();
 
   useEffect(() => {
-    loadGlossary(intl.locale.slice(0, 2)).then(setGlossary);
+    let ignore = false;
+    loadGlossary(intl.locale.slice(0, 2)).then(g => {
+      if (!ignore) setGlossary(g);
+    });
+    return () => {
+      ignore = true;
+    };
   }, [intl.locale]);
 
   const entries = useMemo(() => {

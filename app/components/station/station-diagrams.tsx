@@ -48,12 +48,17 @@ export interface Props {
   keepOrder?: boolean;
 }
 
-const StationFlipper: React.FC<{
+const StationFlipper = ({
+  previous,
+  previousStation,
+  next,
+  nextStation
+}: {
   previous: () => void;
   previousStation: StationData | Feature | undefined;
   next: () => void;
   nextStation: StationData | Feature | undefined;
-}> = ({ previous, previousStation, next, nextStation }) => {
+}) => {
   const intl = useIntl();
   if (!previousStation && !nextStation) {
     return null;
@@ -97,9 +102,7 @@ const StationFlipper: React.FC<{
   );
 };
 
-const MeasurementValues: React.FC<{ stationData: StationData }> = ({
-  stationData
-}) => {
+const MeasurementValues = ({ stationData }: { stationData: StationData }) => {
   const intl = useIntl();
   if (!stationData.parametersForDialog.length) {
     return (
@@ -143,11 +146,15 @@ const MeasurementValues: React.FC<{ stationData: StationData }> = ({
   );
 };
 
-const TimeRangeButtons: React.FC<{
+const TimeRangeButtons = ({
+  station,
+  timeRange,
+  setTimeRange
+}: {
   station: StationData | Feature;
   timeRange: TimeRange;
   setTimeRange: (timeRange: TimeRange) => void;
-}> = ({ station, timeRange, setTimeRange }) => {
+}) => {
   const intl = useIntl();
   return (
     <ul className="list-inline filter primary">
@@ -174,11 +181,15 @@ const TimeRangeButtons: React.FC<{
   );
 };
 
-const StationDiagramImage: React.FC<{
+const StationDiagramImage = ({
+  station,
+  clientWidth,
+  timeRange
+}: {
   station: StationData | Feature;
   clientWidth: number;
   timeRange: TimeRange;
-}> = ({ station, clientWidth, timeRange }) => {
+}) => {
   if (hasInteractivePlot(station) && station instanceof StationData) {
     return (
       <div className="uplots">
@@ -227,9 +238,7 @@ const StationDiagramImage: React.FC<{
   );
 };
 
-const StationOperator: React.FC<{
-  stationData: StationData;
-}> = ({ stationData }) => {
+const StationOperator = ({ stationData }: { stationData: StationData }) => {
   return (
     <>
       <FormattedMessage id="dialog:weather-station-diagram:provider" />
@@ -259,12 +268,12 @@ const StationOperator: React.FC<{
   );
 };
 
-const WeatherStationDiagrams: React.FC<Props> = ({
+const WeatherStationDiagrams = ({
   stationData,
   stationId,
   setStationId,
   keepOrder
-}) => {
+}: Props) => {
   const intl = useIntl();
   const myRef = useRef<HTMLDivElement>();
   const [timeRange, setTimeRange] = useState<TimeRange>("week");

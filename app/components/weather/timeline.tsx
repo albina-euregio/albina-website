@@ -3,6 +3,7 @@ import React, {
   ChangeEventHandler,
   MouseEventHandler,
   useEffect,
+  useEffectEvent,
   useMemo,
   useRef,
   useState
@@ -82,10 +83,14 @@ const Timeline = () => {
     );
   };
 
+  const onKeyDown = useEffectEvent((event: KeyboardEvent) =>
+    handleKeyDown(event)
+  );
   useEffect(() => {
-    document.addEventListener("keydown", handleKeyDown, false);
-    return () => document.removeEventListener("keydown", handleKeyDown, false);
-  });
+    const listener = (event: KeyboardEvent) => onKeyDown(event);
+    document.addEventListener("keydown", listener);
+    return () => document.removeEventListener("keydown", listener);
+  }, []);
 
   useEffect(() => {
     const handleWindowResize = () => {
@@ -119,34 +124,22 @@ const Timeline = () => {
     // oxlint-disable-next-line eslint-plugin-react-hooks/exhaustive-deps
   }, [currentTime]);
 
-  useEffect(() => {
-    let intervalId: ReturnType<typeof setInterval> | null = null;
-
-    if (playerIsActive) {
-      // Start the interval when isActive is true
-      intervalId = setInterval(() => {
-        if (
-          currentDateRef.current &&
-          maxForecastTimestamp &&
-          Temporal.Instant.compare(
-            currentDateRef.current,
-            maxForecastTimestamp
-          ) >= 0
-        ) {
-          setPlayerIsActive(false);
-        } else {
-          jumpStep(1);
-        }
-      }, playDelay); // Runs every 2 seconds
+  const playStep = useEffectEvent(() => {
+    if (
+      currentDateRef.current &&
+      maxForecastTimestamp &&
+      Temporal.Instant.compare(currentDateRef.current, maxForecastTimestamp) >=
+        0
+    ) {
+      setPlayerIsActive(false);
+    } else {
+      jumpStep(1);
     }
-
-    // Cleanup function to clear interval when component unmounts
-    return () => {
-      if (intervalId) {
-        clearInterval(intervalId);
-      }
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+  useEffect(() => {
+    if (!playerIsActive) return;
+    const intervalId = setInterval(() => playStep(), playDelay);
+    return () => clearInterval(intervalId);
   }, [playerIsActive]);
 
   useEffect(() => {

@@ -32,21 +32,23 @@ const BlogPost = () => {
   const [content, setContent] = useState<string | ReactNode>("");
 
   useEffect(() => {
-    if (params.blogName && params.postId) {
-      setLoading(true);
-      BlogPostPreviewItem.loadBlogPost(params.blogName, params.postId).then(
-        b => {
-          setLoading(false);
-          setTitle(b.title);
-          setDate(b.date);
-          setCategories(b.categories.map(mappedCategoryName));
-          setLanguage(b.lang);
-          setRegions(b.regions);
-          setLanguageLinks(b.langLinks);
-          setContent(preprocessContent(b.content, true));
-        }
-      );
-    }
+    if (!params.blogName || !params.postId) return;
+    let ignore = false;
+    setLoading(true);
+    BlogPostPreviewItem.loadBlogPost(params.blogName, params.postId).then(b => {
+      if (ignore) return;
+      setLoading(false);
+      setTitle(b.title);
+      setDate(b.date);
+      setCategories(b.categories.map(mappedCategoryName));
+      setLanguage(b.lang);
+      setRegions(b.regions);
+      setLanguageLinks(b.langLinks);
+      setContent(preprocessContent(b.content, true));
+    });
+    return () => {
+      ignore = true;
+    };
   }, [params.blogName, params.postId]);
 
   const renderLinkToBlogOverview = () => {

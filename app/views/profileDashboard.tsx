@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { useStore } from "@nanostores/react";
 import { useIntl } from "../i18n";
 import {
@@ -58,8 +58,13 @@ function SnowProfileDashboard() {
   } = useSnowProfileData();
 
   // Create + edit open in a modal iframe, keeping the user on the dashboard.
-  const [formOpen, setFormOpen] = useState(false);
-  const [editId, setEditId] = useState<string>();
+  // Reopen the form from ?edit on load: "new" for a blank form, or a profile
+  // id to edit.
+  const [formOpen, setFormOpen] = useState(() => !!router?.search?.edit);
+  const [editId, setEditId] = useState<string | undefined>(() => {
+    const edit = router?.search?.edit;
+    return edit && edit !== "new" ? edit : undefined;
+  });
 
   const openNewProfile = () => {
     setEditId(undefined);
@@ -148,9 +153,7 @@ function SnowProfileDashboard() {
   // The detail dialog reopened by closeForm takes the form's place directly,
   // without its opening animation. Reset once it's closed again.
   const [detailFromForm, setDetailFromForm] = useState(false);
-  useEffect(() => {
-    if (!profileId) setDetailFromForm(false);
-  }, [profileId]);
+  if (!profileId && detailFromForm) setDetailFromForm(false);
 
   const closeForm = () => {
     setFormOpen(false);
@@ -171,18 +174,6 @@ function SnowProfileDashboard() {
     redirectPageQuery({ edit: id });
     reload();
   };
-
-  // Reopen the form from ?edit on load: "new" for a blank form, or a profile
-  // id to edit. Runs once the router is ready.
-  const restored = useRef(false);
-  useEffect(() => {
-    if (restored.current || !router) return;
-    restored.current = true;
-    const edit = router.search?.edit;
-    if (!edit) return;
-    setEditId(edit === "new" ? undefined : edit);
-    setFormOpen(true);
-  }, [router]);
 
   // The dialog flips through the profiles as the current view presents them:
   // chronologically on the map, by the table's sorting in the table.

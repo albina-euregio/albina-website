@@ -1,4 +1,9 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, {
+  useRef,
+  useEffect,
+  useState,
+  useSyncExternalStore
+} from "react";
 import { useIntl } from "../../i18n";
 import Menu, { getDesktopBreakpoint } from "../menu";
 import { Tooltip } from "../tooltips/tooltip";
@@ -99,19 +104,9 @@ function PageHeader() {
   }, []);
 
   // Use state for navOpen to trigger re-render and accessibility updates
-  const [navOpen, setNavOpen] = React.useState(false);
+  const [navOpen, setNavOpen] = useState(false);
 
-  const [isMobile, setIsMobile] = React.useState(
-    window.innerWidth < getDesktopBreakpoint()
-  );
-
-  React.useEffect(() => {
-    function handleResize() {
-      setIsMobile(window.innerWidth < getDesktopBreakpoint());
-    }
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  const isMobile = useIsMobile();
 
   // Ref for navigation menu
   const navRef = useRef(null);
@@ -494,3 +489,17 @@ function PageHeader() {
 }
 
 export default PageHeader;
+
+/** Re-renders only when crossing the desktop breakpoint, not on every resize. */
+function useIsMobile(): boolean {
+  const [query] = useState(() =>
+    matchMedia(`(width < ${getDesktopBreakpoint()}px)`)
+  );
+  return useSyncExternalStore(
+    onChange => {
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => query.matches
+  );
+}

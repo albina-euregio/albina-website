@@ -1,11 +1,4 @@
-import React, {
-  type FunctionComponent,
-  Suspense,
-  use,
-  useEffect,
-  useRef,
-  useState
-} from "react";
+import React, { Suspense, use, useEffect, useRef, useState } from "react";
 import { FormattedMessage, MessageId, useIntl } from "../../i18n";
 import DangerPatternItem from "./danger-pattern-item";
 import BulletinDaytimeReport, {
@@ -67,7 +60,7 @@ const splitTravelAdvisory = (comment: string | undefined) =>
 const toHtml = (text: string) =>
   text.replace(/&lt;br\/&gt;/g, "<br/>").replace(/\n/g, "<br/>");
 
-const LocalizedText: FunctionComponent<LocalizedTextProps> = props => {
+const LocalizedText = (props: LocalizedTextProps) => {
   // bulletins are loaded in correct language
   if (!props.text) return <></>;
   return (
@@ -81,12 +74,12 @@ const LocalizedText: FunctionComponent<LocalizedTextProps> = props => {
   );
 };
 
-const LocalizedTextDiff: FunctionComponent<LocalizedTextProps> = ({
+const LocalizedTextDiff = ({
   text,
   text170000,
   showDiff,
   lang
-}) => {
+}: LocalizedTextProps) => {
   const intl = useIntl();
   lang ??= intl.locale.slice(0, 2);
   text = toHtml(text);
@@ -110,11 +103,15 @@ const LocalizedTextDiff: FunctionComponent<LocalizedTextProps> = ({
 // One gallery card. Copyright is always visible; date + micro-region are hidden
 // behind a "Details" toggle (Email 3 §3). Assigned avalanche problems are not in
 // the photo data yet, so those labels are omitted for now.
-const BulletinReportPictureCard: FunctionComponent<{
+const BulletinReportPictureCard = ({
+  photo,
+  isInserted,
+  onOpen
+}: {
   photo: BulletinPhoto;
   isInserted?: boolean;
   onOpen: () => void;
-}> = ({ photo, isInserted, onOpen }) => {
+}) => {
   const [open, setOpen] = useState(false);
   const hasDetails = !!(photo.date || photo.microRegionId);
   return (
@@ -210,11 +207,15 @@ type GalleryPhoto = BulletinPhoto & { id: string };
 // details, flipped through the whole gallery via arrows, keyboard and swipe
 // (shared dialog-flipper, as the profile/incident dialogs use). Mounted only
 // while open so the flipper's key handler stays scoped to it.
-const BulletinReportGalleryContent: FunctionComponent<{
+const BulletinReportGalleryContent = ({
+  photos,
+  photoId,
+  setPhotoId
+}: {
   photos: GalleryPhoto[];
   photoId: string;
   setPhotoId: (id: string) => void;
-}> = ({ photos, photoId, setPhotoId }) => {
+}) => {
   const intl = useIntl();
   const flipper = useDialogFlipper(photos, photoId, setPhotoId);
   const photo = photos[flipper.index];
@@ -280,11 +281,15 @@ const BulletinReportGalleryContent: FunctionComponent<{
   );
 };
 
-const BulletinReportGalleryDialog: FunctionComponent<{
+const BulletinReportGalleryDialog = ({
+  photos,
+  photoId,
+  setPhotoId
+}: {
   photos: GalleryPhoto[];
   photoId: string;
   setPhotoId: (id: string) => void;
-}> = ({ photos, photoId, setPhotoId }) => (
+}) => (
   <Modal isOpen={!!photoId} onClose={() => setPhotoId("")} width="fit-content">
     {!!photoId && (
       <BulletinReportGalleryContent
@@ -299,12 +304,17 @@ const BulletinReportGalleryDialog: FunctionComponent<{
 // Nav-style micro-region switcher: inline text + chevron toggle revealing a
 // floating list. Selecting a region navigates (URL-driven), re-driving the
 // per-region view. Used in the report header and the tendency section.
-const RegionDropdown: FunctionComponent<{
+const RegionDropdown = ({
+  region,
+  className,
+  options,
+  onSelect
+}: {
   region: string;
   className?: string;
   options: { id: string; name: string }[];
   onSelect: (id: string) => void;
-}> = ({ region, className, options, onSelect }) => {
+}) => {
   const intl = useIntl();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);

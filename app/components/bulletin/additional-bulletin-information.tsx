@@ -1,4 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useRef,
+  useState
+} from "react";
 import * as v from "valibot";
 import {
   GeoJSONSource,
@@ -361,13 +367,12 @@ function BulletinMiniMap({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MlMap | null>(null);
   const tooltipRef = useRef<Popup | null>(null);
-  // Held in refs so the once-registered map handlers always see the latest
-  // callbacks and data, and the load handler can seed the sources/visibility.
-  const onStationClickRef = useRef(onStationClick);
-  const onObservationClickRef = useRef(onObservationClick);
-  const onSnowProfileClickRef = useRef(onSnowProfileClick);
-  const onIncidentClickRef = useRef(onIncidentClick);
-  const intlRef = useRef(intl);
+  const onStationClickEvent = useEffectEvent(onStationClick);
+  const onObservationClickEvent = useEffectEvent(onObservationClick);
+  const onSnowProfileClickEvent = useEffectEvent(onSnowProfileClick);
+  const onIncidentClickEvent = useEffectEvent(onIncidentClick);
+  const formatDate = useEffectEvent((date: string) => intl.formatDate(date));
+  // Held in refs so the load handler can seed the sources/visibility.
   const stationsRef = useRef(stations);
   const observationsRef = useRef(observations);
   const snowProfilesRef = useRef(snowProfiles);
@@ -376,20 +381,6 @@ function BulletinMiniMap({
   const showObservationsRef = useRef(showObservations);
   const showSnowProfilesRef = useRef(showSnowProfiles);
   const showIncidentsRef = useRef(showIncidents);
-
-  useEffect(() => {
-    onStationClickRef.current = onStationClick;
-    onObservationClickRef.current = onObservationClick;
-    onSnowProfileClickRef.current = onSnowProfileClick;
-    onIncidentClickRef.current = onIncidentClick;
-    intlRef.current = intl;
-  }, [
-    onStationClick,
-    onObservationClick,
-    onSnowProfileClick,
-    onIncidentClick,
-    intl
-  ]);
 
   // Initialize the map once: basemap, the two marker sources/layers, hover
   // tooltip and a ResizeObserver. Data and visibility are kept in sync below.
@@ -530,16 +521,16 @@ function BulletinMiniMap({
         if (!feature) return;
         if (feature.layer.id === STATIONS_LAYER) {
           const id = feature.properties?.id;
-          if (typeof id === "string") onStationClickRef.current(id);
+          if (typeof id === "string") onStationClickEvent(id);
         } else if (feature.layer.id === OBSERVATIONS_LAYER) {
           const id = feature.properties?.$id;
-          if (typeof id === "string") onObservationClickRef.current(id);
+          if (typeof id === "string") onObservationClickEvent(id);
         } else if (feature.layer.id === SNOW_PROFILES_LAYER) {
           const id = feature.properties?.id;
-          if (typeof id === "string") onSnowProfileClickRef.current(id);
+          if (typeof id === "string") onSnowProfileClickEvent(id);
         } else if (feature.layer.id === INCIDENTS_LAYER) {
           const id = feature.properties?.id;
-          if (typeof id === "string") onIncidentClickRef.current(id);
+          if (typeof id === "string") onIncidentClickEvent(id);
         }
       });
 
@@ -569,8 +560,7 @@ function BulletinMiniMap({
           const html =
             layer === OBSERVATIONS_LAYER
               ? [
-                  observation.eventDate &&
-                    intlRef.current.formatDate(observation.eventDate),
+                  observation.eventDate && formatDate(observation.eventDate),
                   observation.locationName,
                   observation.authorName
                 ]
@@ -578,8 +568,7 @@ function BulletinMiniMap({
                   .join("<br>")
               : layer === SNOW_PROFILES_LAYER || layer === INCIDENTS_LAYER
                 ? [
-                    profile.dateTime &&
-                      intlRef.current.formatDate(profile.dateTime),
+                    profile.dateTime && formatDate(profile.dateTime),
                     profile.location
                   ]
                     .filter(Boolean)

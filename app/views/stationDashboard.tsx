@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { useIntl } from "../i18n";
 import {
   prefetchStationData,
@@ -160,36 +160,33 @@ function StationDashboard() {
   } = useStationData();
   const setActiveRegion = (region: string) =>
     setStoreActiveRegion(region === "all" ? "" : region);
-  const loadRef = useRef(loadStationData);
+  const loadEvent = useEffectEvent(loadStationData);
   useHiddenFooter();
 
   useEffect(() => {
-    loadRef.current = loadStationData;
-  }, [loadStationData]);
-
-  useEffect(() => {
-    loadRef.current({ dateTime: parseDateTimeSearchParam(dateTimeQuery) });
+    loadEvent({ dateTime: parseDateTimeSearchParam(dateTimeQuery) });
   }, [dateTimeQuery]);
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
-      ) {
-        return;
-      }
-      const ps = AVAILABLE_PARAMETERS;
-      const index = ps.findIndex(p => p.id === selectedParameter);
-      if (e.key === "n") {
-        setSelectedParameter(ps[(index + 1) % ps.length].id);
-      } else if (e.key === "p") {
-        setSelectedParameter(ps[(index - 1 + ps.length) % ps.length].id);
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+  const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    if (
+      e.target instanceof HTMLInputElement ||
+      e.target instanceof HTMLTextAreaElement
+    ) {
+      return;
+    }
+    const ps = AVAILABLE_PARAMETERS;
+    const index = ps.findIndex(p => p.id === selectedParameter);
+    if (e.key === "n") {
+      setSelectedParameter(ps[(index + 1) % ps.length].id);
+    } else if (e.key === "p") {
+      setSelectedParameter(ps[(index - 1 + ps.length) % ps.length].id);
+    }
   });
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => onKeyDown(e);
+    document.addEventListener("keydown", listener);
+    return () => document.removeEventListener("keydown", listener);
+  }, []);
 
   const selectedRegion = config.stationRegions.includes(activeRegion)
     ? activeRegion

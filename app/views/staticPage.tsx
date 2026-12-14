@@ -27,6 +27,7 @@ const StaticPage = () => {
   const [content, setContent] = useState("");
 
   useEffect(() => {
+    let ignore = false;
     (async () => {
       let path = router.path;
       path = path.replace(/^\/(headless)?/, "");
@@ -37,6 +38,7 @@ const StaticPage = () => {
         : `/content/${path}/${lang}.html`;
 
       const text = await fetchText(url);
+      if (ignore) return;
       if (
         text.includes(
           "This website requires a modern browser and JavaScript modules"
@@ -61,6 +63,9 @@ const StaticPage = () => {
       setChapter(url.split("/")[0] || "");
       setHeaderText("");
     })();
+    return () => {
+      ignore = true;
+    };
   }, [headless, province, lang, router]);
 
   useEffect(() => {

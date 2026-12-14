@@ -15,10 +15,10 @@ interface StationParameterControlProps {
   onParameterChange: (parameterId: ParameterType) => void;
 }
 
-const StationParameterControl: React.FC<StationParameterControlProps> = ({
+const StationParameterControl = ({
   selectedParameter,
   onParameterChange
-}) => {
+}: StationParameterControlProps) => {
   const intl = useIntl();
 
   return (
