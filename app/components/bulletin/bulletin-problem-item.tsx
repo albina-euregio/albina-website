@@ -216,14 +216,9 @@ function BulletinProblemItem({
     warnlevelNumber as Parameters<typeof getDangerRatingValue>[0]
   );
   const dangerRatingLabel = warnlevelNumber
-    ? intl.formatMessage(
-        { id: "bulletin:report:dangerlevel" },
-        {
-          level: intl.formatMessage({
-            id: `danger-level:${dangerRatingValue}` as MessageId
-          })
-        }
-      )
+    ? intl.formatMessage({
+        id: `caaml:dangerRating.${dangerRatingValue}.long` as MessageId
+      })
     : undefined;
 
   const glossaryParams = {
