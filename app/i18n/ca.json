@@ -170,7 +170,7 @@
   "bulletin:report:danger-patterns:hover": "Patrons de perill pronosticats a les zones propenses a allaus.",
   "bulletin:report:provider": "Proporcionat per",
   "bulletin:report:update": "Actualització",
-  "bulletin:report:problems:headline": "Problemes d'allau amb les zones core",
+  "bulletin:report:problems:headline": "Problemes d'allaus i zones principals",
   "bulletin:report:problems:headline:one": "Problema d'allau amb la zona core",
   "bulletin:report:problems:core-zone:info": "<b> Zones nucli</b><br><br>El nivell de perill publicat s'aplica sempre a la zona nucli (marcada en blau) — l'àrea on el perill d'allaus és més elevat. La zona nucli inclou el rang d'altitud (en metres sobre el nivell del mar) i l'orientació (l'orientació del vessant, p. ex., orientació nord: un vessant orientat al nord).<br><br>Els rangs d'altitud i/o orientacions fora de la zona nucli estan marcats en blanc. En aquestes àrees, el servei d'alerta d'allaus estima que el perill d'allaus és aproximadament un nivell de perill inferior al de la zona nucli.<br><br><b>Important:</b> En terreny, la zona nucli (blau) i les àrees adjacents (blanc) no es poden definir de manera nítida. Per tant, la transició entre nivells de perill sovint és gradual.",
   "bulletin:report:problem:matrix:toggle": "Mostrar o amagar els paràmetres del perill d'allaus",
