@@ -570,10 +570,5 @@
   "date-picker:close-button:caption": "Close",
   "bugreport:label": "Report bug",
   "bugreport:issue:title": "Bug report",
-  "bugreport:issue:description": "## Description\n\nPlease provide a detailed description of the bug including screenshots if possible.",
-  "danger-level:low": "Low (1)",
-  "danger-level:moderate": "Moderate (2)",
-  "danger-level:considerable": "Considerable (3)",
-  "danger-level:high": "High (4)",
-  "danger-level:very-high": "Very High (5)"
+  "bugreport:issue:description": "## Description\n\nPlease provide a detailed description of the bug including screenshots if possible."
 }
