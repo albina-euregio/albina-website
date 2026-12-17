@@ -1,6 +1,5 @@
 import React, { ReactNode, useEffect, useState } from "react";
 import "@albina-euregio/linea";
-import "@albina-euregio/linea/aws-stats";
 import { useIntl } from "../i18n";
 import PageHeadline from "../components/organisms/page-headline";
 import HTMLPageLoadingScreen from "../components/organisms/html-page-loading-screen";
