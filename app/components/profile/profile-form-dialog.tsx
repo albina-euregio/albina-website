@@ -13,6 +13,17 @@ interface ProfileSavedMessage {
   profileId: string;
 }
 
+/** profea-app's answer to our "request-close": close only if ok. */
+interface CloseResponseMessage {
+  source: "profea-app";
+  type: "close-response";
+  ok: boolean;
+}
+
+/** How long to wait for a close-response before closing anyway, e.g. while
+ * the app is still loading. */
+const CLOSE_RESPONSE_TIMEOUT_MS = 1000;
+
 /** A message from the profea-app iframe of the given type. */
 function isProfeaMessage(
   data: unknown,
@@ -30,6 +41,13 @@ function isProfileSaved(data: unknown): data is ProfileSavedMessage {
   return (
     isProfeaMessage(data, "profile-saved") &&
     typeof (data as { profileId?: unknown }).profileId === "string"
+  );
+}
+
+function isCloseResponse(data: unknown): data is CloseResponseMessage {
+  return (
+    isProfeaMessage(data, "close-response") &&
+    typeof (data as { ok?: unknown }).ok === "boolean"
   );
 }
 
@@ -79,6 +97,13 @@ export function SnowProfileFormDialog({
   const callbacksRef = useRef({ onSaved, onClose });
   callbacksRef.current = { onSaved, onClose };
 
+  // Pending close-request: closes anyway if the app doesn't answer.
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const clearCloseTimer = () => {
+    clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = undefined;
+  };
+
   useEffect(() => {
     if (!open) return;
     const frameOrigin = profileFormOrigin();
@@ -88,6 +113,12 @@ export function SnowProfileFormDialog({
       if (event.source !== frameRef.current?.contentWindow) return;
       if (isProfileSaved(event.data)) {
         callbacksRef.current.onSaved(event.data.profileId);
+      } else if (isCloseResponse(event.data)) {
+        // Not ok: the gesture closed a dialog inside the app instead (e.g.
+        // its preview, which on mobile lies under our close button).
+        if (closeTimerRef.current === undefined) return;
+        clearCloseTimer();
+        if (event.data.ok) callbacksRef.current.onClose();
       } else if (isProfeaMessage(event.data, "close-request")) {
         // The app has nothing left to show (Done after saving, or the edit
         // token prompt was cancelled).
@@ -95,11 +126,33 @@ export function SnowProfileFormDialog({
       }
     };
     window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    return () => {
+      window.removeEventListener("message", onMessage);
+      clearCloseTimer();
+    };
   }, [open]);
 
+  // A close gesture (X, backdrop, Escape) asks the app first; it answers with
+  // a close-response, handled above.
+  const requestClose = () => {
+    const frame = frameRef.current?.contentWindow;
+    if (!frame) {
+      onClose();
+      return;
+    }
+    if (closeTimerRef.current !== undefined) return;
+    closeTimerRef.current = setTimeout(() => {
+      closeTimerRef.current = undefined;
+      callbacksRef.current.onClose();
+    }, CLOSE_RESPONSE_TIMEOUT_MS);
+    frame.postMessage(
+      { source: "albina", type: "request-close" },
+      profileFormOrigin()
+    );
+  };
+
   return (
-    <Modal isOpen={open} onClose={onClose} width="min(1600px, 95vw)">
+    <Modal isOpen={open} onClose={requestClose} width="min(1600px, 95vw)">
       {open && (
         <div className="modal-container snowprofile-form">
           <iframe
