@@ -3,6 +3,14 @@ import { test, expect, type Page } from "@playwright/test";
 // The dev server compiles the dashboard on first visit.
 test.slow();
 
+const CLOSE_RESPONSE_TIMEOUT_MS = 1000;
+
+// An installed clock still runs in real time; pause it so only runFor moves it.
+async function stopClock(page: Page) {
+  await page.clock.install();
+  await page.clock.pauseAt(Date.now() + 1000);
+}
+
 // The embedded profea-app, stubbed: answers request-close with `answer`, or
 // stays silent when it is null.
 async function openForm(page: Page, answer: boolean | null) {
@@ -40,12 +48,12 @@ test("profile form stays open when the app closed its own dialog", async ({
 }) => {
   const modal = await openForm(page, false);
   const frame = modal.locator("iframe").contentFrame();
+  await stopClock(page);
   await modal.locator(".modal-close-btn").click();
   await expect
     .poll(() => frame.locator("body").evaluate(() => window.closeRequests))
     .toBe(1);
-  // Longer than the host's wait for an answer.
-  await page.waitForTimeout(1500);
+  await page.clock.runFor(CLOSE_RESPONSE_TIMEOUT_MS);
   await expect(modal).toBeVisible();
 });
 
@@ -53,7 +61,11 @@ test("profile form closes anyway when the app does not answer", async ({
   page
 }) => {
   const modal = await openForm(page, null);
+  await stopClock(page);
   await modal.locator(".modal-close-btn").click();
+  await page.clock.runFor(CLOSE_RESPONSE_TIMEOUT_MS - 1);
+  await expect(modal).toBeVisible();
+  await page.clock.runFor(1);
   await expect(modal).toBeHidden();
 });
 
