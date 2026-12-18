@@ -1,0 +1,13 @@
+# Transifex GitLab integration config for Transifex project albina-website
+git:
+  filters:
+    - filter_type: file
+      file_format: KEYVALUEJSON
+      source_language: en
+      source_file: app/i18n/en.json
+      translation_files_expression: app/i18n/<lang>.json
+      mode: onlytranslated
+settings:
+  language_mapping:
+    sl_SI: sl
+    sk_SK: sk
