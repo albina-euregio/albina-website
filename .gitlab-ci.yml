@@ -135,6 +135,25 @@ deploy:www2:
       when: manual
       allow_failure: true
 
+# Needs CI/CD variables TX_TOKEN (Transifex API token)
+# and TX_PUSH_TOKEN (project access token, write_repository).
+i18n:pull:
+  stage: build
+  image: node:26.10.0
+  needs: []
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: true
+  script:
+    - (cd /usr/local/bin && curl -fsSL https://raw.githubusercontent.com/transifex/cli/master/install.sh | bash)
+    - node --run tx-pull-json -- --force
+    - tx pull --source --force albina-admin-gui.incident-report
+    - git add app/
+    - git diff --cached --quiet && echo "No translation changes" && exit 0
+    - git -c user.name="Transifex Bot" -c user.email="noreply@albina-euregio" commit -m "chore(i18n): update translations"
+    - git push "https://oauth2:${TX_PUSH_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git" HEAD:$CI_DEFAULT_BRANCH
+
 .playwright:
   stage: playwright
   image: mcr.microsoft.com/playwright:v1.65.1
