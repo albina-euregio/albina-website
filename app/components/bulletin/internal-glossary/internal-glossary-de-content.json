@@ -67,43 +67,43 @@
   },
   "snowpack-stability-fair": {
     "heading": "Schneedeckenstabilität: Mittel",
-    "text": "",
+    "text": "<p>Die Schneedeckenstabilität gibt an, wie leicht Lawinen ausgelöst werden können. <b>Mittlere</b> Stabilität bedeutet, dass zur Auslösung von Lawinen große Zusatzbelastung, wie z.B. mehrere Personen, Sprengungen oder Wechtenbrüche, notwendig sind. <p>Häufigkeit und Schneedeckenstabilität sind eng miteinander verbunden. Mit der Häufigkeit schätzen wir die zu erwartende Anzahl an Gefahrenstellen für eine bestimmte Schneedeckenstabilitätsklasse, in diesem Fall <b>mittel</b>, innerhalb einer Warnregion ab.</p>",
     "img": "__SIMPLE_SLIDER__|sehr schlecht,schlecht,mittel,gut|2|90__END_SLIDER__",
     "source": "false"
   },
   "snowpack-stability-good": {
     "heading": "Schneedeckenstabilität: Gut",
-    "text": "",
+    "text": "<p>Die Schneedeckenstabilität gibt an, wie leicht Lawinen ausgelöst werden können. <b>Gute</b> Stabilität bedeutet, dass die Schneedecke stabil und nicht auslösbar ist.</p><p>Häufigkeit und Schneedeckenstabilität sind eng miteinander verbunden. Mit der Häufigkeit schätzen wir die zu erwartende Anzahl an Gefahrenstellen für eine bestimmte Schneedeckenstabilitätsklasse, in diesem Fall <b>gut</b>, innerhalb einer Warnregion ab.</p>",
     "img": "__SIMPLE_SLIDER__|sehr schlecht,schlecht,mittel,gut|3|90__END_SLIDER__",
     "source": "false"
   },
   "avalanche-size-1": {
     "heading": "Größe 1: Kleine Lawine (Rutsch)",
-    "text": "",
+    "text": "<p>Bei dieser Lawinengröße ist eine Verschüttung unwahrscheinlich, außer es existieren im Auslaufbereich ungünstige Geländeformen (z.B. Geländefallen). Im extrem steilen Gelände überwiegt die Absturzgefahr die Verschüttungsgefahr. Lawinen dieser Größe kommen typischerweise im Bereich des Steilhanges zum Stillstand.</p>",
     "img": "__SIMPLE_SLIDER__|1,2,3,4,5|0|__END_SLIDER__ <img alt=\"Small avalanche (sluff) - size 1\" class=\"wis-lzload-img\" srcset=\"https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services-150x113.jpg 150w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services-300x225.jpg 300w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services-768x576.jpg 768w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services-1024x768.jpg 1024w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services-1536x1152.jpg 1536w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-1_lwd-tirol_european-avalanche-warning-services.jpg 2048w\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\">",
     "source": "false"
   },
   "avalanche-size-2": {
     "heading": "Größe 2: Mittlere Lawine",
-    "text": "",
+    "text": "<p>Lawinen dieser Größe können typischerweise eine Person verschütten, verletzen oder töten. Mittlere Lawinen sind die typschen Skifahrerlawinen. Sie erreichen meist den Hangfuß.</p>",
     "img": "__SIMPLE_SLIDER__|1,2,3,4,5|1|__END_SLIDER__ <img alt=\"Medium avalanche - size 2\" class=\"wis-lzload-img\" srcset=\"https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services-150x100.jpg 150w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services-300x200.jpg 300w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services-768x512.jpg 768w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services-1024x683.jpg 1024w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services-1536x1024.jpg 1536w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-2_lwd-tirol_european-avalanche-warning-services.jpg 2048w\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\"/>",
     "source": "false"
   },
   "avalanche-size-3": {
     "heading": "Größe 3: Große Lawine",
-    "text": "",
+    "text": "<p>Kann PKWs verschütten und zerstören, schwere Lastwagen beschädigen, kleine Gebäude zerstören und einzelne Bäume brechen. Gelangen Skifahrer in Lawinen dieser Größe, ist die Wahrscheinlichkeit für schwerwiegende Konsequenzen sehr groß. Lawine kann flache Geländeteile (deutlich unter 30°) über eine Distanz von bis zu 50 m überwinden.</p>",
     "img": "__SIMPLE_SLIDER__|1,2,3,4,5|2|__END_SLIDER__ <img alt=\"Large avalanche - size 3\" class=\"wis-lzload-img\" srcset=\"https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services-150x113.jpg 150w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services-300x225.jpg 300w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services-768x576.jpg 768w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services-1024x768.jpg 1024w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services-1536x1152.jpg 1536w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-3_lwd-tirol_european-avalanche-warning-services.jpg 2048w\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\">",
     "source": "false"
   },
   "avalanche-size-4": {
     "heading": "Größe 4: Sehr große Lawine",
-    "text": "",
+    "text": "<p>Kann Züge, schwere LKWs, größere Gebäude und kleine Waldflächen verschütten und zerstören. Lawine überwindet flachere Geländeteile (deutlich unter 30°) über eine Distanz von mehr als 50 m und kann den Talboden erreichen</p>",
     "img": "__SIMPLE_SLIDER__|1,2,3,4,5|3|__END_SLIDER__ <img alt=\"Very large avalanche - size 4\" class=\"wis-lzload-img\" srcset=\"https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-150x100.jpg 150w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-300x201.jpg 300w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-768x514.jpg 768w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-1024x685.jpg 1024w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-1536x1028.jpg 1536w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-2048x1371.jpg 2048w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-4_lwd-tirol_european-avalanche-warning-services-scaled.jpg 2560w\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\">",
     "source": "false"
   },
   "avalanche-size-5": {
     "heading": "Größe 5: Extrem große Lawine",
-    "text": "",
+    "text": "<p>Kann die Landschaft verwüsten; katastrophales Zerstörungspotenzial möglich. Erreicht den Talboden. Größte bekannte Auslauflängen.</p>",
     "img": "__SIMPLE_SLIDER__|1,2,3,4,5|4|__END_SLIDER__ <img alt=\"Extremely large avalanche - size 5\" class=\"wis-lzload-img\" srcset=\"https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-5_no-name_european-avalanche-warning-services-150x113.jpg 150w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-5_no-name_european-avalanche-warning-services-300x225.jpg 300w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-5_no-name_european-avalanche-warning-services-768x576.jpg 768w, https://www.avalanches.org/wp-content/uploads/2022/07/glossary_180_avalanche-size-5_no-name_european-avalanche-warning-services.jpg 800w\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\">",
     "source": "false"
   },
@@ -115,7 +115,7 @@
   },
   "problem-wind_slab": {
     "heading": "Lawinenproblem: Triebschnee",
-    "text": "",
+    "text": "<p>Das Problem entsteht durch windverfrachteten Schnee. Triebschnee kann sowohl mit, als auch ohne gleichzeitigen Schneefall entstehen.</p> <p> <b>Verhaltensempfehlung</b><br/>Vermeide Triebschneeablagerungen in steilem Gelände, insbesondere an Übergängen von wenig zu viel Schnee und von weichem zu hartem Schnee.</p>",
     "img": "<img src=\"/content_files/schnee_triebschnee_2-1920.webp\" title=\"Triebschneeproblem\" alt=\"Triebschneeproblem\" style=\"width:100%;max-width:1000px;height:auto;display:block;margin:auto;\"/>",
     "source": "false"
   },
