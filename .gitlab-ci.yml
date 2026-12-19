@@ -153,7 +153,7 @@ i18n:pull:
     - tx pull --source --use-git-timestamps albina-admin-gui.incident-report
     - git add app/
     - git diff --cached --quiet && echo "No translation changes" && exit 0
-    - 'git -c user.name="Transifex Bot" -c user.email="noreply@albina-euregio" commit -m "chore(i18n): update translations"'
+    - 'git -c user.name="Transifex Bot" -c user.email="bot@transifex.invalid" commit -m "chore(i18n): update translations"'
     - git push --force -o merge_request.create -o merge_request.target=$CI_DEFAULT_BRANCH -o merge_request.remove_source_branch "https://oauth2:${TX_PUSH_TOKEN}@gitlab.com/${CI_PROJECT_PATH}.git" HEAD:refs/heads/i18n/transifex
 
 .playwright:
