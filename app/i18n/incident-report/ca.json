@@ -425,7 +425,7 @@
     "crownDepthAvg": "Profunditat mitjana de la cicatriu en cm, arrodonida als 10 cm més propers i mesurada en vertical. Es pot estimar a partir dels informes de camp (si només es proporciona un valor de profunditat de la cicatriu, habitualment es considera que és la mitjana) o bé calcular-la a partir dels valors mínim i màxim de profunditat.",
     "crownDepthMin": "Profunditat mínima de la cicatriu en cm, arrodonida als 10 cm més propers i mesurada en vertical. Habitualment, s’estima a partir dels informes de camp.",
     "crownDepthMax": "Profunditat màxima de la cicatriu en cm, arrodonida als 10 cm més propers i mesurada en vertical. Habitualment, s’estima a partir dels informes de camp.",
-    "avalancheLength": "",
+    "avalancheLength": "Distància de recorregut de l’allau sobre el terreny, des del punt més elevat de la cicatriu fins al punt més baix del dipòsit (m). Es pot estimar a partir de les observacions de camp o calcular mitjançant les coordenades cartogràfiques de la zona de desencadenament i del punt final d’arribada de l’allau.",
     "weakLayerName": "Indicar el nom de la capa feble, si es coneix.",
     "weakLayerGrainType1": "Tipus de gra principal de la capa feble.",
     "weakLayerGrainSize1": "Mida del gra arrodonida a múltiples de 0,25 mm.",
@@ -437,8 +437,8 @@
     "depositMoisture": "",
     "depositHeight": "Alçada màxima del dipòsit",
     "depositWidth": "Amplada màxima del dipòsit",
-    "debrisType": "",
-    "debrisDensity": "",
+    "debrisType": "Seleccionar les opcions que descriguin millor la composició del dipòsit de l'allau poc després del seu desencadenament.",
+    "debrisDensity": "Densitat del dipòsit, expressada com la mediana de diverses mesures efectuades en diferents punts del dipòsit.",
     "depositElevation": "Altitud del punt més baix del dipòsit en m sobre el nivell del mar.",
     "avalancheDetailsComment": "Afegir qualsevol altra informació rellevant",
     "incidentLedePublic": "",
@@ -450,13 +450,13 @@
     "avalancheDescriptionPublic": "",
     "avalancheDescription": "",
     "snowpackDescriptionPublic": "",
-    "snowpackDescription": "",
+    "snowpackDescription": "Explicar l'estructura i les condicions del mantell de neu que van contribuir a l'allau. Identificar les capes febles rellevants i les característiques de les plaques, i descriure-ne la distribució (p. ex. per altitud o orientació). Incloure indicis d'inestabilitat i qualsevol resultat de test d'estabilitat disponibles. Centrar-se a explicar per què el mantell de neu era inestable.",
     "takeAwaysPublic": "",
     "takeAways": "",
-    "recentSlabAvalanches": "",
-    "signsOfInstability": "",
-    "recentLoading": "",
-    "criticalWarming": "",
+    "recentSlabAvalanches": "Fer servir el millor criteri per respondre la pregunta: Hi ha indicis d’allaus de placa d'avui o d'ahir a la zona? Consultar la informació facilitada pel mateix grup, els informes dels equips SAR o les observacions d’altres usuaris de la zona per determinar si s’hi han detectat aquests signes d’inestabilitat.",
+    "signsOfInstability": "Fer servir el millor criteri per respondre la pregunta: Hi ha indicis d’inestabilitat del mantell nival, com ara whumpfs, esquerdes que es propaguen a la superfície o sons de tambor quan es trepitja la neu? Consultar la informació facilitada pel mateix grup, els informes dels equips SAR o les observacions d’altres usuaris de la zona per determinar si s’hi han detectat aquests signes d’inestabilitat.",
+    "recentLoading": "Fer servir el millor criteri per respondre la pregunta: Hi ha hagut una sobrecàrrega del mantell nival durant les darreres 48 hores, incloent-hi aproximadament 30 cm de neu nova o més, un transport significatiu de neu pel vent o precipitacions en forma de pluja?",
+    "criticalWarming": "Fer servir el millor criteri per respondre la pregunta: Hi ha hagut recentment un augment ràpid de la temperatura fins a valors propers als 0 °C, o bé el mantell nival superficial està humit a causa d’una forta insolació, de temperatures de l’aire superiors als 0 °C o de la pluja?",
     "incidentAnalysisComment": "Per a més informació",
     "uuid": "UUID",
     "dateAdded": "La data es determina a partir del moment en què s’ha pujat el fitxer adjunt.",
@@ -608,30 +608,30 @@
     "Natural": "Natural (resultat de fenòmens meteorològics, p. ex., nevades, vent o temperatura).",
     "CorniceFall": "Caiguda de cornisa, natural",
     "Earthquake": "Terratrèmol",
-    "IceFall": "",
-    "RockFall": ""
+    "IceFall": "Caiguda de gel",
+    "RockFall": "Caiguda de roques"
   },
   "person": {
-    "PersonAccidental": "",
-    "PersonControlled": ""
+    "PersonAccidental": "Accidental",
+    "PersonControlled": "Controlat"
   },
   "explosives": {
-    "Artillery": "",
+    "Artillery": "Artilleria",
     "CaseCharge": "",
-    "CorniceControlledByExplosives": "",
-    "HelicopterDeployedGasExploder": "",
-    "HandThrownOrPlaced": "",
-    "GasExploder": "",
-    "HelicopterBomb": "",
+    "CorniceControlledByExplosives": "Cornisa desencadenada mitjançant explosius",
+    "HelicopterDeployedGasExploder": "Explosor de gas detonat des d’un helicòpter (p.ex: Daisybell)",
+    "HandThrownOrPlaced": "Càrrega explosiva llançada o col·locada manualment",
+    "GasExploder": "Explosor de gas",
+    "HelicopterBomb": "Explosius llançats des d’un helicòpter",
     "Avalauncher": "Avalauncher i altres tipus de dispositius de desencadenament.",
-    "PrePlacedRemotelyDetonated": "",
-    "TramOrRopewayDelivery": "",
+    "PrePlacedRemotelyDetonated": "Càrrega explosiva col·locada prèviament i detonada a distància.",
+    "TramOrRopewayDelivery": "Sistema de transport per telefèric o remuntador per cable",
     "Other": "Altres"
   },
   "vehicle": {
-    "OverSnowVehicle": "",
-    "Snowmobile": "",
-    "Helicopter": "",
+    "OverSnowVehicle": "Vehicles tot terreny per circular per la neu (màquines trepitjaneu, vehicles de manteniment, etc.).",
+    "Snowmobile": "Moto de neu",
+    "Helicopter": "Helicòpter (p. ex., durant l’aterratge o l’aproximació).",
     "Other": "Altres"
   },
   "startZoneElevationAccuracy": {
@@ -642,48 +642,48 @@
     "unknown": "desconegut"
   },
   "startZoneTerrainType": {
-    "AlpineBowl": "",
-    "Couloir": "",
-    "NearRidgeCrest": "",
-    "SparselyTreed": "",
-    "OpenForest": "",
-    "DenseForest": "",
-    "ForestGlade": "",
-    "Glacier": "",
-    "OpenSlope": "",
-    "Ridge": "",
-    "ExtremeRockyTerrain": "",
-    "BaseOfRockFace": "",
-    "WoodPath": "",
-    "LeewardSlope": "",
-    "WindwardSlope": "",
-    "IceWaterfall": "",
+    "AlpineBowl": "Cubeta alpina",
+    "Couloir": "Canal",
+    "NearRidgeCrest": "A prop de la carena",
+    "SparselyTreed": "Arbrat dispers",
+    "OpenForest": "Bosc obert",
+    "DenseForest": "Bosc dens",
+    "ForestGlade": "Clariana al bosc",
+    "Glacier": "Glacera",
+    "OpenSlope": "Vessant obert",
+    "Ridge": "Carena",
+    "ExtremeRockyTerrain": "Terreny extremadament rocós",
+    "BaseOfRockFace": "Peu d'una paret rocosa",
+    "WoodPath": "Camí forestal",
+    "LeewardSlope": "Vessant a sotavent",
+    "WindwardSlope": "Vessant a sobrevent",
+    "IceWaterfall": "Cascada de gel",
     "Other": "Altres"
   },
   "weakLayerLocation": {
-    "WithinNewSnow": "",
-    "AtInterfaceWithOldSnow": "",
-    "WithinOldSnowpack": "",
-    "NearTheGround": ""
+    "WithinNewSnow": "Dins de la neu recent",
+    "AtInterfaceWithOldSnow": "A la interfície amb la neu vella",
+    "WithinOldSnowpack": "Dins del mantell de neu vell",
+    "NearTheGround": "A prop del terra"
   },
   "debrisType": {
     "Fine": "",
-    "Blocks": "",
+    "Blocks": "Blocs",
     "Hard": "Dura",
-    "Soft": "",
+    "Soft": "Tova",
     "Rocks": "Roques",
     "Trees": "Arbres",
     "Other": "Altres"
   },
   "startZoneMoisture": {
     "Dry": "Seca",
-    "Moist": "",
+    "Moist": "Humida",
     "Wet": "Humida",
     "Unknown": "Desconegut"
   },
   "depositMoisture": {
     "Dry": "Seca",
-    "Moist": "",
+    "Moist": "Humida",
     "Wet": "Humida"
   },
   "bedSurfaceStepped": {
@@ -730,8 +730,8 @@
     "No": "No"
   },
   "additionalLoad": {
-    "High": "",
-    "Low": ""
+    "High": "Alt",
+    "Low": "Baix"
   },
   "accidentalControlled": {
     "Accidental": "Accidental",
