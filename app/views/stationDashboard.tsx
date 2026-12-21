@@ -106,11 +106,11 @@ export const observers: Feature[] = [...BeobachterAT, ...BeobachterIT].map(
     properties: {
       name: observer.name,
       dataProviderID: "ALBINA",
-      dataURLs: [
-        `https://wiski.tirol.gv.at/lawine/grafiken/smet/all/${observer.number}.smet.gz`,
-        `https://wiski.tirol.gv.at/lawine/grafiken/smet/all/${observer.number}.smet.gz`,
-        `https://wiski.tirol.gv.at/lawine/grafiken/smet/all/${observer.number}.smet.gz`
-      ],
+      dataURLs: Array(3).fill(
+        observer["plot.id"].startsWith("STI_")
+          ? `https://geoservices.buergernetz.bz.it/services/meteo/v1/station/data/smetwinterstats/${observer.number}.smet`
+          : `https://wiski.tirol.gv.at/lawine/grafiken/smet/all/${observer.number}.smet.gz`
+      ),
       microRegionID: getObserverProvince(observer)
     }
   })
