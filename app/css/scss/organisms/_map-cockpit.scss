@@ -823,6 +823,15 @@ $cp-breakpoint-3: 1024px;
     background: transparent
       url(../../../images/pro/logos/geosphere-logo-small.webp) no-repeat 50% 50%;
     background-size: contain;
+
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme="light"]) & {
+        background-image: url(../../../images/pro/logos/geosphere-logo-small-dark.svg);
+      }
+    }
+    html[data-theme="dark"] & {
+      background-image: url(../../../images/pro/logos/geosphere-logo-small-dark.svg);
+    }
   }
 }
 
